@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artificial Intelligence | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Artificial Intelligence guide: search, A*, minimax, alpha-beta, learning and evaluation, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/artificial-intelligence.html">
+<meta property="og:title" content="Artificial Intelligence | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Artificial Intelligence guide: search, A*, minimax, alpha-beta, learning and evaluation, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/artificial-intelligence.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Artificial Intelligence", "item": "https://ishaqafridi.github.io/nsct-prep/courses/artificial-intelligence.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Artificial Intelligence</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 6 of 10 · Updated 28 December 2026</span><h1>Artificial Intelligence</h1></div><div class="doc"><article class="prose"><p>The Artificial Intelligence course in Section I is broader than machine learning. The HEC outline gives a large share to <strong>search</strong>: informed and uninformed methods, heuristics, local search, minimax and alpha-beta pruning. Students who revise only neural networks miss much of the block.</p>
+<h2 id="uninformed-search">Uninformed search</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Expands</th>
+<th>Shortest path?</th>
+<th>Main weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breadth-first</td>
+<td>Shallowest node</td>
+<td>Yes, if every step costs the same</td>
+<td>Memory</td>
+</tr>
+<tr>
+<td>Depth-first</td>
+<td>Deepest node</td>
+<td>No</td>
+<td>May follow a very long branch</td>
+</tr>
+<tr>
+<td>Uniform-cost</td>
+<td>Cheapest path so far</td>
+<td>Yes, for non-negative step costs that do not shrink to zero</td>
+<td>Explores in all directions</td>
+</tr>
+<tr>
+<td>Iterative deepening</td>
+<td>Depth-first with a growing limit</td>
+<td>Yes, if every step costs the same</td>
+<td>Repeats the upper levels</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-and-heuristics">A* and heuristics</h2>
+<p>A* expands the node with the smallest <code>f(n) = g(n) + h(n)</code>: the cost so far plus the estimated cost to go.</p>
+<p><strong>Worked example.</strong> The open list holds:</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>g</th>
+<th>h</th>
+<th>f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>4</td>
+<td>5</td>
+<td>9</td>
+</tr>
+<tr>
+<td>B</td>
+<td>6</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C</td>
+<td>3</td>
+<td>7</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>A* expands B. Greedy best-first search would also pick B, because it has the lowest <code>h</code>. Uniform-cost search would pick C, because it has the lowest <code>g</code>. The same table can therefore test three algorithms.</p>
+<p>A heuristic is <strong>admissible</strong> if it never overestimates the true remaining cost. Straight-line distance is admissible for road travel in kilometres, since no road is shorter than a straight line. If a heuristic overestimates, A* may still find a route, but it can no longer promise the cheapest one.</p>
+<h2 id="minimax-and-alpha-beta">Minimax and alpha-beta</h2>
+<p>MAX chooses the largest value and MIN the smallest. Suppose MAX has three moves and MIN can reply with these outcomes:</p>
+<ul>
+<li>Move 1: 3, 12, 8. MIN picks 3.</li>
+<li>Move 2: 2, 4, 6. MIN picks 2.</li>
+<li>Move 3: 14, 5, 2. MIN picks 2.</li>
+</ul>
+<p>MAX picks move 1, worth 3. Now apply alpha-beta from left to right. After move 1, MAX is sure of at least 3. In move 2 the first reply is 2, so the move can be worth at most 2, and the replies 4 and 6 need not be examined. Pruning saves work and <strong>never changes the answer</strong> at the root.</p>
+<h2 id="local-search">Local search</h2>
+<p>Hill climbing keeps only the current state and moves to a better neighbour. It is light on memory, but it can stop at a local maximum. Random restarts or simulated annealing, which sometimes accepts a worse move, help it escape. Local search suits problems such as timetabling, where only the final arrangement matters and not the path to it.</p>
+<h2 id="knowledge-and-early-systems">Knowledge and early systems</h2>
+<p>The outline names historical case studies: General Problem Solver, ELIZA, STUDENT and Macsyma. Know the idea behind each. ELIZA matched patterns in text and gave scripted replies without understanding them. General Problem Solver tried to reduce the difference between the current state and the goal. STUDENT solved algebra word problems, and Macsyma did symbolic mathematics.</p>
+<h2 id="learning-from-examples">Learning from examples</h2>
+<p>A perceptron adds its weighted inputs and applies a threshold. With weights 0.5 and -0.4, bias 0.1 and inputs (1, 1), the sum is 0.5 - 0.4 + 0.1 = 0.2. Since this is above zero, the output is 1. A single perceptron can only separate classes with a straight line, which is why it cannot learn XOR.</p>
+<h3 id="reading-a-confusion-matrix">Reading a confusion matrix</h3>
+<p>A clinic screens 1,000 people, of whom 50 have a disease. The model flags 60 people, and 40 of them really have it.</p>
+<ul>
+<li>Precision = 40 / 60 ≈ 0.67. Of those flagged, how many are ill?</li>
+<li>Recall = 40 / 50 = 0.80. Of those ill, how many were flagged?</li>
+<li>Accuracy = (40 + 930) / 1000 = 0.97.</li>
+</ul>
+<p>Accuracy looks excellent, yet ten sick people were missed. When missing a case is costly, judge by recall. When a false alarm is costly, precision matters more.</p>
+<h3 id="data-leakage">Data leakage</h3>
+<p>If you scale features using the mean of the <strong>whole</strong> dataset and then split it, information from the test set has reached the training process. Split first, fit the scaler on the training part, then apply it to the test part. This defect is easy to overlook in AI-generated notebooks, and the 2027 framework says some questions will ask you to check AI-generated work.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Confusing <code>g</code> (already paid) with <code>h</code> (estimated).</li>
+<li>Believing that alpha-beta gives a different result from minimax.</li>
+<li>Choosing the model with the highest accuracy on imbalanced data.</li>
+<li>Judging overfitting from training results alone. You need a validation or test result to see it.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Draw one small weighted graph and run breadth-first, uniform-cost and A* on it, writing the open list at every step. Then draw a three-level game tree and mark which leaves alpha-beta skips. Those two pages of work are worth more than reading another chapter.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=ai">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>What does supervised learning require?</p><ol><li>A reward signal</li><li>Unlabelled data</li><li>No training data</li><li>Labelled training data</li></ol><details><summary>Show answer</summary><p><b>D. Labelled training data</b></p><p>Supervised models learn a mapping from inputs to known output labels.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>Which algorithm is used for clustering?</p><ol><li>K-Means</li><li>Naive Bayes</li><li>Logistic regression</li><li>Linear regression</li></ol><details><summary>Show answer</summary><p><b>A. K-Means</b></p><p>K-Means groups unlabelled points into k clusters around centroids.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>A model scores 99% on training data but 62% on test data. What is the likely problem?</p><ol><li>Underfitting</li><li>Data leakage into training</li><li>Too few features</li><li>Overfitting</li></ol><details><summary>Show answer</summary><p><b>D. Overfitting</b></p><p>A large gap between training and test performance means the model memorised training noise.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>What is the formula for precision?</p><ol><li>TP / (TP + FP)</li><li>TP / (TP + FN)</li><li>(TP + TN) / total</li><li>FP / (FP + TN)</li></ol><details><summary>Show answer</summary><p><b>A. TP / (TP + FP)</b></p><p>Precision asks: of everything predicted positive, how much was actually positive?</p></details></div><div class="qa"><p class="lv">5 · Analyze</p><p>A classifier has 90 true positives, 10 false positives and 30 false negatives. What is its recall?</p><ol><li>0.75</li><li>0.82</li><li>0.90</li><li>0.67</li></ol><details><summary>Show answer</summary><p><b>A. 0.75</b></p><p>Recall = TP / (TP + FN) = 90 / 120 = 0.75.</p></details></div><div class="qa"><p class="lv">6 · Understand</p><p>Which activation function outputs values between 0 and 1?</p><ol><li>Sigmoid</li><li>ReLU</li><li>Linear</li><li>Tanh</li></ol><details><summary>Show answer</summary><p><b>A. Sigmoid</b></p><p>Sigmoid squashes any input into (0, 1). Tanh outputs (−1, 1) and ReLU is unbounded above.</p></details></div><div class="qa"><p class="lv">7 · Apply</p><p>Splitting data into k parts and training k times, each time testing on a different part, is called:</p><ol><li>Stratified sampling</li><li>k-fold cross-validation</li><li>Grid search</li><li>Bootstrapping</li></ol><details><summary>Show answer</summary><p><b>B. k-fold cross-validation</b></p><p>k-fold cross-validation gives a more reliable estimate of performance than a single split.</p></details></div><div class="qa"><p class="lv">8 · Understand</p><p>Which measure of central tendency is least affected by outliers?</p><ol><li>Median</li><li>Mean</li><li>Variance</li><li>Range</li></ol><details><summary>Show answer</summary><p><b>A. Median</b></p><p>The median depends only on the middle value, so extreme values barely move it.</p></details></div><div class="qa"><p class="lv">9 · Analyze</p><p>95% of a dataset is negative. A model always predicts negative. What is its accuracy?</p><ol><li>95%</li><li>50%</li><li>100%</li><li>5%</li></ol><details><summary>Show answer</summary><p><b>A. 95%</b></p><p>It is right on all negatives: 95% accuracy, while catching zero positives. This is why accuracy misleads on imbalanced data.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>What can happen if the learning rate in gradient descent is too large?</p><ol><li>The model underfits less</li><li>Training always converges faster</li><li>The updates overshoot and may diverge</li><li>Nothing; only epochs matter</li></ol><details><summary>Show answer</summary><p><b>C. The updates overshoot and may diverge</b></p><p>Big steps jump past the minimum. The loss can oscillate or grow.</p></details></div><div class="qa"><p class="lv">11 · Apply</p><p>A* has these nodes on its open list: A (g = 4, h = 5), B (g = 6, h = 2), C (g = 3, h = 7). Which is expanded next?</p><ol><li>A</li><li>A and C together</li><li>C</li><li>B</li></ol><details><summary>Show answer</summary><p><b>D. B</b></p><p>The f values are 9, 8 and 10. A* expands the smallest f = g + h, which is B.</p></details></div><div class="qa"><p class="lv">12 · Analyze</p><p>MAX has three moves. MIN's replies lead to values (3, 12, 8), (2, 4, 6) and (14, 5, 2). What is the minimax value for MAX?</p><ol><li>14</li><li>3</li><li>5</li><li>2</li></ol><details><summary>Show answer</summary><p><b>B. 3</b></p><p>MIN reduces the moves to 3, 2 and 2. MAX chooses the largest of these, 3.</p></details></div><div class="qa"><p class="lv">13 · Analyze</p><p>A heuristic estimates 12 for a node whose true remaining cost is 10. What is the consequence for A*?</p><ol><li>Nothing, since estimates may be any size</li><li>It becomes breadth-first search</li><li>It will always run forever</li><li>It may return a path that is not the cheapest</li></ol><details><summary>Show answer</summary><p><b>D. It may return a path that is not the cheapest</b></p><p>The heuristic overestimates, so it is not admissible and A* loses its guarantee of an optimal path.</p></details></div><div class="qa"><p class="lv">14 · Evaluate</p><p>A screening model for a serious disease must miss as few patients as possible. Extra follow-up tests are cheap. Which measure should guide the choice of model?</p><ol><li>Precision</li><li>Training speed</li><li>Recall</li><li>Accuracy</li></ol><details><summary>Show answer</summary><p><b>C. Recall</b></p><p>Recall is the share of real patients found. A missed patient is the costly error here.</p></details></div><div class="qa"><p class="lv">15 · Apply</p><p>A perceptron has weights 0.5 and −0.4 and bias 0.1. It outputs 1 if the sum is above 0. What does it give for inputs (1, 1)?</p><ol><li>Sum 0.2, output 1</li><li>Sum 0.9, output 1</li><li>Sum −0.2, output 0</li><li>Sum 0.1, output 0</li></ol><details><summary>Show answer</summary><p><b>A. Sum 0.2, output 1</b></p><p>0.5 − 0.4 + 0.1 = 0.2, which is above 0, so the output is 1.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>An AI-generated notebook scales all the data using the overall mean and then splits it into training and test sets. What is the best review comment?</p><ol><li>Remove the test set to have more data</li><li>Scale the test set twice</li><li>Split first, then fit the scaler on the training data only</li><li>It is fine, because scaling never affects results</li></ol><details><summary>Show answer</summary><p><b>C. Split first, then fit the scaler on the training data only</b></p><p>Using test data to compute the mean leaks information into training, so the test score becomes too optimistic.</p></details></div><div class="pager"><a href="information-security.html">← Information Security</a><a href="computer-networks.html">Computer Networks →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#uninformed-search">Uninformed search</a><a href="#a-and-heuristics">A* and heuristics</a><a href="#minimax-and-alpha-beta">Minimax and alpha-beta</a><a href="#local-search">Local search</a><a href="#knowledge-and-early-systems">Knowledge and early systems</a><a href="#learning-from-examples">Learning from examples</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

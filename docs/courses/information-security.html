@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Information Security | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Information Security guide: keys, hashing, injection, access control, risk and backups, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/information-security.html">
+<meta property="og:title" content="Information Security | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Information Security guide: keys, hashing, injection, access control, risk and backups, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/information-security.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Information Security", "item": "https://ishaqafridi.github.io/nsct-prep/courses/information-security.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Information Security</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 5 of 10 · Updated 28 December 2026</span><h1>Information Security</h1></div><div class="doc"><article class="prose"><p>Information Security questions usually describe something going wrong and ask for the control that addresses the <strong>cause</strong>. Several options will sound safe. The best answer is the one that removes the weakness; the others hide it or solve a different problem.</p>
+<h2 id="start-with-the-goal-under-threat">Start with the goal under threat</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Broken when</th>
+<th>Typical controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidentiality</td>
+<td>Someone reads what they should not</td>
+<td>Encryption, access control</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Data is changed without permission</td>
+<td>Hashes, signatures, constraints</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Users cannot reach the service</td>
+<td>Redundancy, backups, rate limits</td>
+</tr>
+</tbody>
+</table></div>
+<p>A defaced website is an integrity problem. A flooded one is an availability problem. Naming the goal first removes at least one option in many questions.</p>
+<h2 id="which-key-does-what">Which key does what</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Key used to create</th>
+<th>Key used to open or check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Send a secret message</td>
+<td>Receiver's public key</td>
+<td>Receiver's private key</td>
+</tr>
+<tr>
+<td>Sign a document</td>
+<td>Sender's private key</td>
+<td>Sender's public key</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory aid:</strong> a private key is used only by its owner. If a step must be possible for the public, it uses a public key. Anyone may write to you or verify you; only you may read or sign.</p>
+<p>In real systems the two kinds of cryptography work together. Asymmetric methods are slow, so they are used to agree on a short symmetric key, and a cipher such as AES then protects the data itself. That is how HTTPS works in outline.</p>
+<h2 id="hashing-is-not-encryption">Hashing is not encryption</h2>
+<p>Encryption can be reversed with a key. A cryptographic hash is designed not to be reversed. Passwords should be stored with a <strong>slow, salted</strong> algorithm such as Argon2 or bcrypt.</p>
+<ul>
+<li>The <strong>salt</strong> is a random value stored with each hash. It makes two users with the same password have different hashes, and defeats precomputed tables.</li>
+<li>The <strong>slowness</strong> makes each guess expensive for an attacker who has stolen the table.</li>
+</ul>
+<p>If you are shown a table in which two users have identical password hashes, the missing element is the salt.</p>
+<h2 id="injection-and-scripts">Injection and scripts</h2>
+<p>SQL injection happens when input is joined into a query as text:</p>
+<pre><code class="language-python">q = &quot;SELECT * FROM users WHERE name = '&quot; + name + &quot;'&quot;      # unsafe
+cur.execute(&quot;SELECT * FROM users WHERE name = ?&quot;, (name,))  # safe
+</code></pre>
+<p>The second form sends the value separately, so it can never become part of the command. Hiding error messages or checking input only in the browser leaves the hole open.</p>
+<p>Cross-site scripting is similar, but the victim is another user's browser. The main defence is to encode output for the place where it appears, supported by a content security policy.</p>
+<h2 id="authentication-is-not-authorisation">Authentication is not authorisation</h2>
+<p>A student opens <code>/invoice?id=1042</code>, changes the number to 1043 and sees a classmate's invoice. The student is logged in, so authentication worked. What failed is authorisation: the server did not check that this invoice belongs to this user. Making the ID harder to guess is not a fix. The server must check ownership on every request.</p>
+<h2 id="least-privilege">Least privilege</h2>
+<p>A reporting tool that only reads data should connect with an account that can only read. If the tool is compromised, the attacker cannot delete tables. The same reasoning applies to staff accounts, API tokens and file permissions.</p>
+<h2 id="putting-a-number-on-risk">Putting a number on risk</h2>
+<p><code>Annual loss expectancy = loss per incident × incidents per year</code></p>
+<p><strong>Worked example.</strong> An outage costs Rs 200,000 and happens about once every two years. The expected annual loss is 200,000 × 0.5 = Rs 100,000. A control costing Rs 150,000 a year is hard to justify on money alone, although safety or legal duties may still require it. After that you can <strong>reduce</strong>, <strong>transfer</strong> (insurance), <strong>avoid</strong> or <strong>accept</strong> the risk.</p>
+<h2 id="firewalls-ids-and-backups">Firewalls, IDS and backups</h2>
+<p>A firewall enforces rules about which traffic may pass. An intrusion detection system looks for suspicious patterns and raises an alert; an intrusion <em>prevention</em> system can also block. Neither helps much once ransomware has encrypted your files. For that you need backups that are kept offline or otherwise unchangeable, and that have been <strong>restored in a test</strong>. A backup that is permanently connected can be encrypted along with everything else.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Saying HTTPS prevents SQL injection. It protects data in transit and does nothing about how the server builds a query.</li>
+<li>Counting two passwords as two factors. Factors must be of different kinds.</li>
+<li>Encrypting stored passwords. A stolen key then reveals all of them.</li>
+<li>Relying on secrecy of the design in place of a proper control.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>For one familiar system, such as your university portal, list three assets, one threat to each, and one control. Then ask what still fails if that control is bypassed. This short exercise covers risk, defence in depth and the design principles in the outline. In Pakistan, also read a summary of the Prevention of Electronic Crimes Act 2016, since the course outline includes cybercrime law and ethics.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=sec">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>What does the CIA triad stand for?</p><ol><li>Confidentiality, Integrity, Availability</li><li>Compliance, Integrity, Audit</li><li>Control, Identity, Access</li><li>Cryptography, Inspection, Authentication</li></ol><details><summary>Show answer</summary><p><b>A. Confidentiality, Integrity, Availability</b></p><p>The three core goals of information security are confidentiality, integrity and availability.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>What is phishing?</p><ol><li>Flooding a server with traffic</li><li>Tricking people with deceptive messages into revealing data</li><li>Cracking hashes offline</li><li>Scanning ports on a server</li></ol><details><summary>Show answer</summary><p><b>B. Tricking people with deceptive messages into revealing data</b></p><p>Phishing is social engineering, usually by email or SMS, aimed at credentials or money.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>Which is the most effective defence against SQL injection?</p><ol><li>Client-side validation</li><li>Parameterised queries (prepared statements)</li><li>Hiding error messages</li><li>Using HTTPS</li></ol><details><summary>Show answer</summary><p><b>B. Parameterised queries (prepared statements)</b></p><p>Parameterised queries keep user input as data, so it is never executed as SQL.</p></details></div><div class="qa"><p class="lv">4 · Understand</p><p>Which of these is a symmetric encryption algorithm?</p><ol><li>Diffie-Hellman</li><li>AES</li><li>ECC</li><li>RSA</li></ol><details><summary>Show answer</summary><p><b>B. AES</b></p><p>AES uses one shared key for encryption and decryption. RSA and ECC are asymmetric.</p></details></div><div class="qa"><p class="lv">5 · Apply</p><p>How should a web application store user passwords?</p><ol><li>Hashed with MD5</li><li>In plain text over HTTPS</li><li>Hashed with a slow, salted algorithm such as bcrypt or Argon2</li><li>Encrypted with AES</li></ol><details><summary>Show answer</summary><p><b>C. Hashed with a slow, salted algorithm such as bcrypt or Argon2</b></p><p>Slow salted hashes make offline cracking expensive. MD5 is fast and broken; encryption can be reversed.</p></details></div><div class="qa"><p class="lv">6 · Analyze</p><p>You want to send Ayesha a message only she can read using public-key cryptography. Which key do you encrypt with?</p><ol><li>Ayesha's public key</li><li>Ayesha's private key</li><li>Your private key</li><li>Your public key</li></ol><details><summary>Show answer</summary><p><b>A. Ayesha's public key</b></p><p>Anyone can encrypt with Ayesha's public key, but only her private key can decrypt it.</p></details></div><div class="qa"><p class="lv">7 · Understand</p><p>What is the primary job of a firewall?</p><ol><li>Back up data</li><li>Remove viruses from files</li><li>Encrypt hard disks</li><li>Filter network traffic according to rules</li></ol><details><summary>Show answer</summary><p><b>D. Filter network traffic according to rules</b></p><p>A firewall allows or blocks traffic based on rules about addresses, ports and protocols.</p></details></div><div class="qa"><p class="lv">8 · Apply</p><p>In a cross-site scripting (XSS) attack, what does the attacker inject?</p><ol><li>Packets into a router</li><li>Malicious scripts into pages other users view</li><li>SQL statements into a database</li><li>Fake DNS records</li></ol><details><summary>Show answer</summary><p><b>B. Malicious scripts into pages other users view</b></p><p>XSS runs the attacker's JavaScript in victims' browsers, which can steal sessions or data.</p></details></div><div class="qa"><p class="lv">9 · Understand</p><p>Multi-factor authentication combines:</p><ol><li>Factors from different categories, such as something you know and something you have</li><li>Two security questions</li><li>Two passwords</li><li>A username and a password</li></ol><details><summary>Show answer</summary><p><b>A. Factors from different categories, such as something you know and something you have</b></p><p>Real MFA uses different factor types: knowledge, possession or inherence (biometrics).</p></details></div><div class="qa"><p class="lv">10 · Analyze</p><p>A distributed denial-of-service (DDoS) attack mainly targets which security goal?</p><ol><li>Availability</li><li>Integrity</li><li>Confidentiality</li><li>Non-repudiation</li></ol><details><summary>Show answer</summary><p><b>A. Availability</b></p><p>DDoS floods a service so legitimate users cannot reach it.</p></details></div><div class="qa"><p class="lv">11 · Analyze</p><p>A logged-in student changes <code>/invoice?id=1042</code> to <code>id=1043</code> and sees another student's invoice. What is the correct fix?</p><ol><li>Use longer invoice numbers</li><li>Hide the address bar</li><li>Use HTTPS on the page</li><li>Check on the server that the invoice belongs to the user</li></ol><details><summary>Show answer</summary><p><b>D. Check on the server that the invoice belongs to the user</b></p><p>Authentication worked but authorisation is missing. Longer numbers only make guessing slower.</p></details></div><div class="qa"><p class="lv">12 · Apply</p><p>Bilal wants to sign a contract so that anyone can confirm it came from him. Which key does he use to sign?</p><ol><li>The receiver's public key</li><li>A shared password</li><li>His private key</li><li>His public key</li></ol><details><summary>Show answer</summary><p><b>C. His private key</b></p><p>Only Bilal holds his private key. Anyone can verify the signature with his public key.</p></details></div><div class="qa"><p class="lv">13 · Apply</p><p>An outage costs Rs 200,000 and happens about once every two years. What is the annual loss expectancy?</p><ol><li>Rs 100,000</li><li>Rs 50,000</li><li>Rs 400,000</li><li>Rs 200,000</li></ol><details><summary>Show answer</summary><p><b>A. Rs 100,000</b></p><p>Rs 200,000 × 0.5 incidents per year = Rs 100,000.</p></details></div><div class="qa"><p class="lv">14 · Evaluate</p><p>A reporting tool only reads sales data. Which database account should it use?</p><ol><li>An account that can write but not read</li><li>An account with read-only access to the tables it needs</li><li>The administrator account, to avoid errors</li><li>A shared account used by all applications</li></ol><details><summary>Show answer</summary><p><b>B. An account with read-only access to the tables it needs</b></p><p>This is least privilege. If the tool is compromised, the attacker cannot change or delete data.</p></details></div><div class="qa"><p class="lv">15 · Analyze</p><p>In a leaked user table, two people with the same password have identical password hashes. What was missing?</p><ol><li>A unique salt for each user</li><li>Encryption of the network</li><li>A firewall</li><li>A longer username</li></ol><details><summary>Show answer</summary><p><b>A. A unique salt for each user</b></p><p>A random salt per user gives different hashes for equal passwords and defeats precomputed tables.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>Which measure gives a hospital the best chance of recovering its records after ransomware encrypts its servers?</p><ol><li>A stronger Wi-Fi password</li><li>Offline backups that are regularly test-restored</li><li>A backup drive permanently connected to the server</li><li>Paying the ransom quickly</li></ol><details><summary>Show answer</summary><p><b>B. Offline backups that are regularly test-restored</b></p><p>Offline copies cannot be encrypted by the attack, and restore tests show that they work. A connected drive can be encrypted too.</p></details></div><div class="pager"><a href="data-structures.html">← Data Structures</a><a href="artificial-intelligence.html">Artificial Intelligence →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#start-with-the-goal-under-threat">Start with the goal under threat</a><a href="#which-key-does-what">Which key does what</a><a href="#hashing-is-not-encryption">Hashing is not encryption</a><a href="#injection-and-scripts">Injection and scripts</a><a href="#authentication-is-not-authorisation">Authentication is not authorisation</a><a href="#least-privilege">Least privilege</a><a href="#putting-a-number-on-risk">Putting a number on risk</a><a href="#firewalls-ids-and-backups">Firewalls, IDS and backups</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

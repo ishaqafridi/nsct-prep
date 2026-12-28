@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Networks | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Computer Networks guide: subnetting, transfer time, routing, TCP throughput and troubleshooting, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/computer-networks.html">
+<meta property="og:title" content="Computer Networks | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Computer Networks guide: subnetting, transfer time, routing, TCP throughput and troubleshooting, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/computer-networks.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Computer Networks", "item": "https://ishaqafridi.github.io/nsct-prep/courses/computer-networks.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Computer Networks</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 7 of 10 · Updated 28 December 2026</span><h1>Computer Networks</h1></div><div class="doc"><article class="prose"><p>Computer Networks was one of the weakest areas in 2026, with a national average of about 39 per cent when it was grouped with cloud computing. Many of the questions are short calculations with small numbers. No calculator is allowed, so practise the arithmetic by hand.</p>
+<h2 id="units-first">Units first</h2>
+<p>File sizes are normally in <strong>bytes</strong> and link speeds in <strong>bits</strong> per second. The 2027 paper states its assumptions: 1 MB is 10⁶ bytes and 1 Mbps is 10⁶ bits per second.</p>
+<p><strong>Worked example.</strong> How long does a 45 MB file take over a 10 Mbps link, ignoring delay and overhead? 45 MB × 8 = 360 megabits. 360 ÷ 10 = 36 seconds. The tempting wrong answer is 4.5 seconds, from forgetting the factor of 8.</p>
+<h2 id="subnetting-without-fear">Subnetting without fear</h2>
+<p>Use the <strong>block size</strong> method. For the octet where the mask changes, block size = 256 - mask value.</p>
+<p><strong>Worked example.</strong> Which network does <code>192.168.10.77/27</code> belong to?</p>
+<ol>
+<li>/27 means the last octet has 3 network bits: 11100000 = 224.</li>
+<li>Block size = 256 - 224 = 32. Networks start at 0, 32, 64, 96 and so on.</li>
+<li>77 lies between 64 and 95. The network is <code>192.168.10.64</code> and the broadcast address is <code>192.168.10.95</code>.</li>
+<li>Usable hosts: .65 to .94, which is 2⁵ - 2 = 30.</li>
+</ol>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Mask (last octet)</th>
+<th>Block</th>
+<th>Usable hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/25</td>
+<td>128</td>
+<td>128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>192</td>
+<td>64</td>
+<td>62</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>224</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>240</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>248</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>252</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>To choose a subnet for a lab of 50 computers, take the smallest block that fits: /26, with 62 usable addresses. A /27 has only 30.</p>
+<h2 id="how-a-router-chooses">How a router chooses</h2>
+<p>A router uses the <strong>most specific</strong> matching route, called longest prefix match. Given routes for <code>10.0.0.0/8</code>, <code>10.1.0.0/16</code>, <code>10.1.2.0/24</code> and a default, a packet for <code>10.1.3.9</code> matches the first two and the default. The /16 is the longest match, so it wins. The /24 does not match, because the third octet is 3 and not 2.</p>
+<h2 id="what-each-layer-adds">What each layer adds</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Unit</th>
+<th>Address</th>
+<th>Device or protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Message</td>
+<td>Name, URL</td>
+<td>HTTP, DNS, SMTP</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Segment</td>
+<td>Port</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Packet</td>
+<td>IP address</td>
+<td>Router</td>
+</tr>
+<tr>
+<td>Data link</td>
+<td>Frame</td>
+<td>MAC address</td>
+<td>Switch</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td>Bits</td>
+<td>none</td>
+<td>Cable, radio</td>
+</tr>
+</tbody>
+</table></div>
+<p>As a packet crosses several routers, its source and destination <strong>IP</strong> addresses normally stay the same (network address translation is the exception), while the <strong>MAC</strong> addresses change on every hop.</p>
+<h2 id="tcp-throughput-and-the-window">TCP throughput and the window</h2>
+<p>TCP can send only one window of unacknowledged data per round trip. So:</p>
+<p><code>maximum throughput ≈ window size ÷ round-trip time</code></p>
+<p><strong>Worked example.</strong> Window 64,000 bytes, round-trip time 100 ms. 64,000 × 8 = 512,000 bits every 0.1 s, or 5.12 Mbps. Upgrading the link from 50 to 100 Mbps changes nothing, because the window is the limit. This is a favourite pattern for Analyze questions.</p>
+<p>Keep two mechanisms apart. <strong>Flow control</strong> protects a slow <em>receiver</em> and uses the advertised window. <strong>Congestion control</strong> protects the <em>network</em> and reduces the sending rate when loss or delay suggests congestion.</p>
+<h2 id="tcp-or-udp">TCP or UDP</h2>
+<p>Choose TCP when every byte matters: web pages, email, file transfer. Choose UDP when late data is useless: live voice, video calls, online games. A lost 20 ms of speech is better skipped than replayed late. Saying "UDP is faster" is only part of the reason. The deeper reason is that retransmission does not help.</p>
+<h2 id="troubleshoot-by-layer">Troubleshoot by layer</h2>
+<p>A user can open a site by its IP address but not by its name. The physical, network and transport layers are clearly working, so the fault is in name resolution: check <strong>DNS</strong>. If neither works but the gateway answers a ping, look beyond the gateway. If the gateway does not answer either, check the address, mask and cable or Wi-Fi.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Forgetting to subtract the network and broadcast addresses when counting hosts.</li>
+<li>Mixing up a hub, which repeats to all ports, a switch, which forwards by MAC, and a router, which forwards by IP.</li>
+<li>Treating <code>172.32.0.1</code> as private. The private range is 172.16.0.0 to 172.31.255.255.</li>
+<li>Quoting 32-bit addresses for IPv6. They are 128 bits.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Do five subnetting problems a day for a week, timing yourself. Aim for under 90 seconds each. Then follow one web request from typing the address to seeing the page, naming the protocol at each step: DHCP, ARP, DNS, TCP, TLS, HTTP.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=net">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>Which OSI layer is responsible for routing packets between networks?</p><ol><li>Transport</li><li>Network</li><li>Session</li><li>Data link</li></ol><details><summary>Show answer</summary><p><b>B. Network</b></p><p>Layer 3, the network layer, handles logical addressing (IP) and routing.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>Which transport protocol is connectionless?</p><ol><li>SMTP</li><li>UDP</li><li>FTP</li><li>TCP</li></ol><details><summary>Show answer</summary><p><b>B. UDP</b></p><p>UDP sends datagrams without a handshake or delivery guarantee.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>How many usable host addresses does a /26 subnet provide?</p><ol><li>126</li><li>64</li><li>30</li><li>62</li></ol><details><summary>Show answer</summary><p><b>D. 62</b></p><p>A /26 leaves 6 host bits: 2⁶ = 64 addresses, minus the network and broadcast addresses, gives 62.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>What is the default port for HTTPS?</p><ol><li>22</li><li>8080</li><li>443</li><li>80</li></ol><details><summary>Show answer</summary><p><b>C. 443</b></p><p>HTTPS uses TCP port 443. HTTP uses 80 and SSH uses 22.</p></details></div><div class="qa"><p class="lv">5 · Understand</p><p>What does DNS do?</p><ol><li>Assigns IP addresses to hosts</li><li>Translates domain names to IP addresses</li><li>Encrypts web traffic</li><li>Routes packets</li></ol><details><summary>Show answer</summary><p><b>B. Translates domain names to IP addresses</b></p><p>DNS resolves names such as hec.gov.pk to IP addresses. Assigning addresses is DHCP's job.</p></details></div><div class="qa"><p class="lv">6 · Apply</p><p>Which of these is a private IPv4 address?</p><ol><li>192.168.10.5</li><li>11.0.0.1</li><li>8.8.8.8</li><li>172.32.0.1</li></ol><details><summary>Show answer</summary><p><b>A. 192.168.10.5</b></p><p>Private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32.x.x is public.</p></details></div><div class="qa"><p class="lv">7 · Understand</p><p>A web email service you use through a browser is an example of which cloud model?</p><ol><li>On-premises</li><li>PaaS</li><li>IaaS</li><li>SaaS</li></ol><details><summary>Show answer</summary><p><b>D. SaaS</b></p><p>Software as a Service delivers a complete application. You manage none of the infrastructure or platform.</p></details></div><div class="qa"><p class="lv">8 · Analyze</p><p>What is the correct order of the TCP three-way handshake?</p><ol><li>SYN-ACK, SYN, ACK</li><li>ACK, SYN, SYN-ACK</li><li>SYN, ACK, SYN-ACK</li><li>SYN, SYN-ACK, ACK</li></ol><details><summary>Show answer</summary><p><b>D. SYN, SYN-ACK, ACK</b></p><p>The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK.</p></details></div><div class="qa"><p class="lv">9 · Apply</p><p>What subnet mask corresponds to /20?</p><ol><li>255.255.248.0</li><li>255.240.0.0</li><li>255.255.240.0</li><li>255.255.255.0</li></ol><details><summary>Show answer</summary><p><b>C. 255.255.240.0</b></p><p>20 one-bits: 8 + 8 + 4. The third octet is 11110000 = 240, so the mask is 255.255.240.0.</p></details></div><div class="qa"><p class="lv">10 · Analyze</p><p>A cloud app adds servers automatically during peak load and removes them afterwards. Which property is this?</p><ol><li>Durability</li><li>Multi-tenancy</li><li>Elasticity</li><li>Virtual LANs</li></ol><details><summary>Show answer</summary><p><b>C. Elasticity</b></p><p>Elasticity is the ability to scale resources up and down with demand.</p></details></div><div class="qa"><p class="lv">11 · Apply</p><p>How long does it take to send a 45 MB file over a 10 Mbps link, ignoring delay and overhead? (1 MB = 10⁶ bytes)</p><ol><li>360 seconds</li><li>4.5 seconds</li><li>45 seconds</li><li>36 seconds</li></ol><details><summary>Show answer</summary><p><b>D. 36 seconds</b></p><p>45 MB is 360 megabits. 360 ÷ 10 = 36 seconds.</p></details></div><div class="qa"><p class="lv">12 · Analyze</p><p>A TCP connection uses a window of 64,000 bytes and the round-trip time is 100 ms. The link is 100 Mbps. What is the approximate maximum throughput?</p><ol><li>5.12 Mbps</li><li>100 Mbps</li><li>0.64 Mbps</li><li>64 Mbps</li></ol><details><summary>Show answer</summary><p><b>A. 5.12 Mbps</b></p><p>One window can be sent per round trip: 512,000 bits every 0.1 s is 5.12 Mbps. The window is the limit, not the link.</p></details></div><div class="qa"><p class="lv">13 · Apply</p><p>Which network does the host 192.168.10.77/27 belong to?</p><ol><li>192.168.10.0</li><li>192.168.10.32</li><li>192.168.10.64</li><li>192.168.10.96</li></ol><details><summary>Show answer</summary><p><b>C. 192.168.10.64</b></p><p>A /27 has blocks of 32 addresses. 77 lies in the block 64 to 95.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>Users can open an internal site by typing its IP address but not its name. Where should you look first?</p><ol><li>The default gateway</li><li>DNS configuration</li><li>The network cable</li><li>The web server's disk</li></ol><details><summary>Show answer</summary><p><b>B. DNS configuration</b></p><p>Reaching the site by IP shows that connectivity and the server work. Only name resolution is failing.</p></details></div><div class="qa"><p class="lv">15 · Evaluate</p><p>A team is building live voice calls. Late audio is useless, and an occasional lost packet is acceptable. Which transport is the better base, and why?</p><ol><li>TCP, because retransmission guarantees good sound</li><li>TCP, because it has a handshake</li><li>UDP, because it does not wait to resend late data</li><li>UDP, because it encrypts the audio</li></ol><details><summary>Show answer</summary><p><b>C. UDP, because it does not wait to resend late data</b></p><p>Retransmitted audio would arrive too late and delay what follows. UDP lets the application skip lost data. It does not provide encryption by itself.</p></details></div><div class="qa"><p class="lv">16 · Analyze</p><p>A router has routes 10.0.0.0/8 via A, 10.1.0.0/16 via B, 10.1.2.0/24 via C, and a default route via D. Where does it send a packet for 10.1.3.9?</p><ol><li>D</li><li>A</li><li>B</li><li>C</li></ol><details><summary>Show answer</summary><p><b>C. B</b></p><p>The /8, the /16 and the default all match. The longest matching prefix is the /16, so it goes via B.</p></details></div><div class="pager"><a href="artificial-intelligence.html">← Artificial Intelligence</a><a href="software-engineering.html">Software Engineering →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#units-first">Units first</a><a href="#subnetting-without-fear">Subnetting without fear</a><a href="#how-a-router-chooses">How a router chooses</a><a href="#what-each-layer-adds">What each layer adds</a><a href="#tcp-throughput-and-the-window">TCP throughput and the window</a><a href="#tcp-or-udp">TCP or UDP</a><a href="#troubleshoot-by-layer">Troubleshoot by layer</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

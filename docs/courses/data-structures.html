@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Structures | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Data Structures guide: stacks, queues, hashing, trees, heaps and graph storage worked by hand, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/data-structures.html">
+<meta property="og:title" content="Data Structures | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Data Structures guide: stacks, queues, hashing, trees, heaps and graph storage worked by hand, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/data-structures.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Data Structures", "item": "https://ishaqafridi.github.io/nsct-prep/courses/data-structures.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Data Structures</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 4 of 10 · Updated 28 December 2026</span><h1>Data Structures</h1></div><div class="doc"><article class="prose"><p>Data Structures appears in Section I as its own course, next to Analysis of Algorithms. This block is about choosing a structure and following what happens inside it after each operation. In 2026 the combined "Data Structures &amp; Algorithms" area was among the three weakest nationally, at roughly 39 to 40 per cent.</p>
+<h2 id="costs-worth-knowing-by-heart">Costs worth knowing by heart</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Find by key</th>
+<th>Insert</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsorted array</td>
+<td>O(n)</td>
+<td>O(1) at the end</td>
+<td>Direct access by index is O(1)</td>
+</tr>
+<tr>
+<td>Sorted array</td>
+<td>O(log n)</td>
+<td>O(n)</td>
+<td>Elements must shift</td>
+</tr>
+<tr>
+<td>Linked list</td>
+<td>O(n)</td>
+<td>O(1) at a known node</td>
+<td>Finding the node is the slow part</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>O(1) average</td>
+<td>O(1) average</td>
+<td>O(n) in the worst case, no ordering</td>
+</tr>
+<tr>
+<td>Balanced search tree</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>Keeps keys in order</td>
+</tr>
+<tr>
+<td>Binary heap</td>
+<td>O(n)</td>
+<td>O(log n)</td>
+<td>Reading the min or max is O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two entries explain most design questions. A hash table is fast but unordered. A balanced tree is slightly slower but can answer "all bookings between 2 pm and 5 pm".</p>
+<h2 id="stacks-and-postfix-evaluation">Stacks and postfix evaluation</h2>
+<p>Push numbers. On an operator, pop two values, apply it, and push the result. The value popped <strong>first</strong> is the right-hand operand.</p>
+<p><strong>Worked example.</strong> <code>6 2 3 + * 4 -</code></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Stack afterwards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6, 2, 3</td>
+<td>6 2 3</td>
+</tr>
+<tr>
+<td>+</td>
+<td>6 5</td>
+</tr>
+<tr>
+<td>*</td>
+<td>30</td>
+</tr>
+<tr>
+<td>4</td>
+<td>30 4</td>
+</tr>
+<tr>
+<td>-</td>
+<td>26</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="circular-queues">Circular queues</h2>
+<p>With an array of size <code>n</code>, where <code>front</code> and <code>rear</code> are the indexes of the first and last items, the number of items in a non-empty queue is <code>(rear - front + n) mod n + 1</code>. For <code>n = 5</code>, <code>front = 3</code>, <code>rear = 1</code>, that is <code>(1 - 3 + 5) mod 5 + 1 = 4</code>. You can check by listing the used slots: 3, 4, 0, 1.</p>
+<h2 id="hashing-with-linear-probing">Hashing with linear probing</h2>
+<p>Table size 7, <code>h(k) = k mod 7</code>, insert 10, 17, 24. All three hash to 3. The first takes slot 3, the second moves to 4, the third to 5. This run of filled slots is called <strong>primary clustering</strong>, and it is why performance falls as the table fills. Deleting 17 by simply emptying slot 4 would break the search for 24, so a "deleted" marker is needed.</p>
+<h2 id="trees">Trees</h2>
+<ul>
+<li><strong>In-order</strong> traversal of a binary search tree gives sorted keys.</li>
+<li><strong>Pre-order</strong> visits the root first, which is useful for copying a tree.</li>
+<li><strong>Post-order</strong> visits children first, which is useful for deleting a tree.</li>
+</ul>
+<p>A binary search tree is only as good as its shape. Insert 1, 2, 3, … 1000 in that order and every node hangs to the right. Finding 1000 then takes 1000 comparisons, exactly like a linked list. AVL and red-black trees rotate nodes to keep the height near log₂ n, about 10 levels here.</p>
+<h2 id="heaps-in-an-array">Heaps in an array</h2>
+<p>For zero-based index <code>i</code>, the children are at <code>2i + 1</code> and <code>2i + 2</code>, and the parent is at <code>(i - 1) / 2</code> using integer division.</p>
+<p><strong>Worked example.</strong> Insert 45 into the max-heap <code>[50, 30, 40, 10, 20]</code>. Put 45 at index 5. Its parent is index 2, holding 40. Since 45 &gt; 40, swap. The next parent is 50, so stop. The result is <code>[50, 30, 45, 10, 20, 40]</code>.</p>
+<p>A heap is not a sorted array. Only the root is guaranteed to be in its final position.</p>
+<h2 id="graph-storage">Graph storage</h2>
+<p>A matrix for V vertices always needs V² cells. A list needs space proportional to V + E. For 10,000 junctions and 20,000 two-way roads, a matrix has 100 million cells, while the lists hold 40,000 entries. Real road, social and dependency networks are sparse, so lists usually win. A matrix makes sense when the graph is dense or you constantly ask "is there an edge from u to v?".</p>
+<h2 id="a-classic-linked-list-defect">A classic linked list defect</h2>
+<pre><code class="language-c">while (p != NULL) {
+    free(p);
+    p = p-&gt;next;     // reads memory that was just released
+}
+</code></pre>
+<p>Save the next address first: <code>next = p-&gt;next; free(p); p = next;</code>. Questions about lists often come down to the order of two lines like these.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Quoting O(1) for a hash table without the words "on average".</li>
+<li>Reversing the operands of <code>-</code> or <code>/</code> in postfix evaluation.</li>
+<li>Mixing height counted in edges with height counted in nodes. Read the question.</li>
+<li>Assuming that every binary tree is a binary <em>search</em> tree.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Take one structure per day. Draw it empty, apply eight operations by hand, then check with a short program. Finish each day by naming one real task for which that structure is the <em>wrong</em> choice, and say why.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=ds">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>Which data structure works on Last-In, First-Out (LIFO)?</p><ol><li>Heap</li><li>Linked list</li><li>Stack</li><li>Queue</li></ol><details><summary>Show answer</summary><p><b>C. Stack</b></p><p>A stack removes the most recently added item first.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>What is the worst-case time of binary search on a sorted array of n elements?</p><ol><li>O(1)</li><li>O(n)</li><li>O(n log n)</li><li>O(log n)</li></ol><details><summary>Show answer</summary><p><b>D. O(log n)</b></p><p>Each comparison halves the search range, so at most about log₂ n steps are needed.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>Starting with an empty stack: push 1, push 2, push 3, pop, push 4, push 5, pop. What is on top now?</p><ol><li>5</li><li>2</li><li>4</li><li>3</li></ol><details><summary>Show answer</summary><p><b>C. 4</b></p><p>After the operations the stack (bottom to top) is 1, 2, 4. The top is 4.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>An in-order traversal of a binary search tree visits keys in which order?</p><ol><li>Ascending sorted order</li><li>Level by level</li><li>Insertion order</li><li>Random order</li></ol><details><summary>Show answer</summary><p><b>A. Ascending sorted order</b></p><p>In-order visits left subtree, node, right subtree. In a BST this gives keys in ascending order.</p></details></div><div class="qa"><p class="lv">5 · Apply</p><p>With a good hash function and a bounded load factor, what is the average lookup time in a hash table?</p><ol><li>O(n²)</li><li>O(1)</li><li>O(n)</li><li>O(log n)</li></ol><details><summary>Show answer</summary><p><b>B. O(1)</b></p><p>Keys spread evenly across buckets, so each lookup checks a constant number of entries on average.</p></details></div><div class="qa"><p class="lv">6 · Analyze</p><p>What is the minimum height of a binary tree with 15 nodes, counting height in edges?</p><ol><li>2</li><li>3</li><li>15</li><li>4</li></ol><details><summary>Show answer</summary><p><b>B. 3</b></p><p>A perfect binary tree of height 3 has 2⁴ − 1 = 15 nodes, which is the most compact arrangement.</p></details></div><div class="qa"><p class="lv">7 · Apply</p><p>Breadth-first search (BFS) relies on which data structure?</p><ol><li>Hash set only</li><li>Priority queue</li><li>Queue</li><li>Stack</li></ol><details><summary>Show answer</summary><p><b>C. Queue</b></p><p>BFS visits nodes in the order they were discovered, which is first-in, first-out.</p></details></div><div class="qa"><p class="lv">8 · Apply</p><p>A circular queue uses an array of size 5. The first item is at index 3 and the last item is at index 1. How many items does it hold?</p><ol><li>3</li><li>2</li><li>4</li><li>5</li></ol><details><summary>Show answer</summary><p><b>C. 4</b></p><p>The used slots are 3, 4, 0 and 1. The formula (1 − 3 + 5) mod 5 + 1 also gives 4.</p></details></div><div class="qa"><p class="lv">9 · Apply</p><p>What is the value of the postfix expression <code>6 2 3 + * 4 -</code>?</p><ol><li>34</li><li>26</li><li>11</li><li>16</li></ol><details><summary>Show answer</summary><p><b>B. 26</b></p><p>2 + 3 = 5, then 6 × 5 = 30, then 30 − 4 = 26.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>The value 45 is inserted into the max-heap <code>[50, 30, 40, 10, 20]</code>. What is the array afterwards?</p><ol><li>[50, 30, 40, 10, 20, 45]</li><li>[50, 45, 40, 10, 20, 30]</li><li>[50, 30, 45, 10, 20, 40]</li><li>[50, 45, 40, 30, 20, 10]</li></ol><details><summary>Show answer</summary><p><b>C. [50, 30, 45, 10, 20, 40]</b></p><p>45 starts at index 5. Its parent at index 2 holds 40, so they swap. The next parent is 50, so it stops.</p></details></div><div class="qa"><p class="lv">11 · Analyze</p><p>Keys 1 to 1000 are inserted in increasing order into an ordinary binary search tree. About how many nodes are visited to find key 1000?</p><ol><li>500</li><li>10</li><li>32</li><li>1000</li></ol><details><summary>Show answer</summary><p><b>D. 1000</b></p><p>Sorted input produces a chain leaning to the right, so the search visits every node. A balanced tree would need about 10.</p></details></div><div class="qa"><p class="lv">12 · Apply</p><p>A hash table of size 7 uses h(k) = k mod 7 with linear probing. Keys 10, 17 and 24 are inserted in that order. Where is 24 stored?</p><ol><li>Slot 5</li><li>Slot 4</li><li>Slot 6</li><li>Slot 3</li></ol><details><summary>Show answer</summary><p><b>A. Slot 5</b></p><p>All three hash to 3. 10 takes slot 3, 17 moves to slot 4, and 24 moves to slot 5.</p></details></div><div class="qa"><p class="lv">13 · Evaluate</p><p>A clinic system constantly adds appointments and often lists all appointments between two times. Which structure suits it best?</p><ol><li>Stack</li><li>Balanced search tree keyed by time</li><li>Hash table keyed by time</li><li>Unsorted linked list</li></ol><details><summary>Show answer</summary><p><b>B. Balanced search tree keyed by time</b></p><p>A balanced tree inserts in O(log n) and visits a range of keys in order. A hash table keeps no order.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>What is wrong with this C loop, which is meant to release a linked list?</p><pre><code>while (p != NULL) {
+    free(p);
+    p = p-&gt;next;
+}</code></pre><ol><li>It frees only the last node</li><li>It should use == instead of !=</li><li>It reads the node after freeing it</li><li>It never ends</li></ol><details><summary>Show answer</summary><p><b>C. It reads the node after freeing it</b></p><p>p-&gt;next is read after p was released. The next address must be saved before calling free.</p></details></div><div class="qa"><p class="lv">15 · Evaluate</p><p>A drawing app needs undo and redo. Which design is the simplest that works correctly?</p><ol><li>A hash table of actions</li><li>Two stacks, one for undo and one for redo</li><li>A sorted array of actions</li><li>One queue of actions</li></ol><details><summary>Show answer</summary><p><b>B. Two stacks, one for undo and one for redo</b></p><p>The most recent action must be undone first, which is stack order. Undone actions move to the redo stack.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>A road map has 10,000 junctions and 20,000 two-way roads. Which representation should be used to list the neighbours of a junction?</p><ol><li>Adjacency matrix, because roads are two-way</li><li>Adjacency list, because the graph is sparse</li><li>Adjacency matrix, because it is always faster</li><li>A single sorted list of junctions</li></ol><details><summary>Show answer</summary><p><b>B. Adjacency list, because the graph is sparse</b></p><p>A matrix would need 100 million cells. Adjacency lists need about 40,000 entries and give the neighbours directly.</p></details></div><div class="pager"><a href="database-systems.html">← Database Systems</a><a href="information-security.html">Information Security →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#costs-worth-knowing-by-heart">Costs worth knowing by heart</a><a href="#stacks-and-postfix-evaluation">Stacks and postfix evaluation</a><a href="#circular-queues">Circular queues</a><a href="#hashing-with-linear-probing">Hashing with linear probing</a><a href="#trees">Trees</a><a href="#heaps-in-an-array">Heaps in an array</a><a href="#graph-storage">Graph storage</a><a href="#a-classic-linked-list-defect">A classic linked list defect</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

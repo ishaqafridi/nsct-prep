@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database Systems | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Database Systems guide: SQL order, join row counts, normal forms, transactions and indexes, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/database-systems.html">
+<meta property="og:title" content="Database Systems | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Database Systems guide: SQL order, join row counts, normal forms, transactions and indexes, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/database-systems.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Database Systems", "item": "https://ishaqafridi.github.io/nsct-prep/courses/database-systems.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Database Systems</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 3 of 10 · Updated 28 December 2026</span><h1>Database Systems</h1></div><div class="doc"><article class="prose"><p>Database Systems rewards careful reading. Many questions give a few rows and a query and ask how many rows come back. Others describe a broken table design or two transactions running at once. You can work all of these out by hand if you follow the order in which SQL actually evaluates.</p>
+<h2 id="the-order-sql-is-evaluated-in">The order SQL is evaluated in</h2>
+<p><code>FROM and JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code></p>
+<p>This explains two things students often memorise without understanding: <code>WHERE</code> cannot use <code>SUM()</code> because no groups exist yet, and <code>HAVING</code> can.</p>
+<p><strong>Worked example.</strong> Table <code>orders</code>:</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>city</th>
+<th>amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lahore</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Lahore</td>
+<td>700</td>
+</tr>
+<tr>
+<td>Quetta</td>
+<td>900</td>
+</tr>
+<tr>
+<td>Karachi</td>
+<td>300</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-sql">SELECT city, SUM(amount)
+FROM orders
+WHERE amount &gt; 400
+GROUP BY city
+HAVING SUM(amount) &gt; 800;
+</code></pre>
+<p><code>WHERE</code> removes the Karachi row. The groups are Lahore (1200) and Quetta (900). Both pass <code>HAVING</code>, so the answer is two rows.</p>
+<h2 id="counting-rows-in-joins">Counting rows in joins</h2>
+<ul>
+<li><strong>Inner join:</strong> only matching pairs.</li>
+<li><strong>Left join:</strong> all matching pairs, plus one row for each left row with no match, padded with <code>NULL</code>.</li>
+<li><strong>Cross join:</strong> rows of A × rows of B.</li>
+</ul>
+<p>Ten customers, three without orders and seven with two orders each, give 14 rows from an inner join and 17 from a left join. The common wrong answer is 10, which assumes a left join returns exactly one row per customer.</p>
+<h2 id="null-is-not-a-value">NULL is not a value</h2>
+<p><code>NULL</code> means unknown, so <code>phone = NULL</code> is never true. Use <code>phone IS NULL</code>. <code>COUNT(*)</code> counts rows; <code>COUNT(phone)</code> counts only rows where <code>phone</code> is not <code>NULL</code>.</p>
+<h2 id="normalisation-as-a-set-of-questions">Normalisation as a set of questions</h2>
+<p>Consider <code>Enrolment(StudentID, CourseID, StudentName, Grade)</code> with the key <code>{StudentID, CourseID}</code>.</p>
+<ol>
+<li><strong>1NF:</strong> is every cell a single value? Yes.</li>
+<li><strong>2NF:</strong> does every non-key column depend on the <em>whole</em> key? No. <code>StudentName</code> depends on <code>StudentID</code> alone. This is a partial dependency.</li>
+<li><strong>3NF:</strong> does any non-key column depend on another non-key column? Check this after fixing step 2.</li>
+</ol>
+<p>The fix is to move <code>StudentName</code> to <code>Student(StudentID, StudentName)</code>. The benefit is practical: a corrected spelling is changed in one row, not in every enrolment.</p>
+<h2 id="finding-a-candidate-key">Finding a candidate key</h2>
+<p>Given <code>R(A, B, C, D)</code> with <code>A → B</code>, <code>B → C</code> and <code>D</code> not on any right side, start with the attributes that no dependency can produce. <code>A</code> and <code>D</code> never appear on the right, so both must be in every key. The closure of <code>AD</code> is <code>{A, D, B, C}</code>, which is everything. So <code>AD</code> is the only candidate key.</p>
+<h2 id="transactions-running-together">Transactions running together</h2>
+<p>Two clerks each read "1 seat left" and both sell it. Each transaction is correct alone; together they produce a <strong>lost update</strong>. Possible cures are to lock the row when reading it (<code>SELECT ... FOR UPDATE</code>), to use a stricter isolation level, or to make the change conditional: <code>UPDATE ... SET seats = seats - 1 WHERE id = 7 AND seats &gt; 0</code>, then check how many rows changed.</p>
+<p>Match the symptom to the property: half-finished transfers are an <strong>atomicity</strong> failure, interference is <strong>isolation</strong>, and committed data lost after a crash is <strong>durability</strong>.</p>
+<h2 id="indexes-when-they-help-and-when-they-do-not">Indexes: when they help and when they do not</h2>
+<p>An index speeds up finding rows but must be updated on each write. It also cannot normally help if the query hides the column inside a function:</p>
+<pre><code class="language-sql">WHERE YEAR(created_at) = 2026                 -- a plain index is not used
+WHERE created_at &gt;= '2026-01-01'
+  AND created_at &lt;  '2027-01-01'              -- a range scan can use it
+</code></pre>
+<h2 id="relational-or-nosql">Relational or NoSQL</h2>
+<p>Base the choice on the data. Fees and payments need constraints and multi-row transactions, so a relational database fits. A catalogue in which each product type has different attributes may suit a document store. "NoSQL is faster" is not a reason by itself, and an option worded like that is usually a distractor.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Using <code>HAVING</code> to filter ordinary rows, or <code>WHERE</code> to filter groups.</li>
+<li>Forgetting that <code>DELETE</code> without a <code>WHERE</code> clause removes every row.</li>
+<li>Declaring a table to be in 2NF without checking whether the key is composite.</li>
+<li>Adding an index to every column. Writes slow down and most of the indexes are never used.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Create two tables of about six rows in SQLite, which is free and needs no server. Predict the row count of ten joins and groupings before you run them. Then take one messy spreadsheet from real life and normalise it to 3NF, writing down each dependency you used.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=db">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>Which statement about a primary key is true?</p><ol><li>A table can have several primary keys</li><li>It may contain NULLs</li><li>It must be a number</li><li>It uniquely identifies each row and cannot be NULL</li></ol><details><summary>Show answer</summary><p><b>D. It uniquely identifies each row and cannot be NULL</b></p><p>A primary key is unique and not null. A table has one primary key, though it can span several columns.</p></details></div><div class="qa"><p class="lv">2 · Apply</p><p>Which query counts employees earning more than 50,000?</p><ol><li>SELECT COUNT(salary &gt; 50000) FROM employees;</li><li>SELECT SUM(*) FROM employees WHERE salary &gt; 50000;</li><li>SELECT COUNT(*) FROM employees WHERE salary &gt; 50000;</li><li>SELECT * FROM employees HAVING salary &gt; 50000;</li></ol><details><summary>Show answer</summary><p><b>C. SELECT COUNT(*) FROM employees WHERE salary &gt; 50000;</b></p><p>COUNT(*) counts rows that pass the WHERE filter.</p></details></div><div class="qa"><p class="lv">3 · Understand</p><p>Which normal form removes transitive dependencies?</p><ol><li>None</li><li>1NF</li><li>2NF</li><li>3NF</li></ol><details><summary>Show answer</summary><p><b>D. 3NF</b></p><p>3NF requires that non-key attributes depend only on the key, not on other non-key attributes.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>Table A has 4 rows and table B has 5 rows. How many rows does A CROSS JOIN B return?</p><ol><li>5</li><li>20</li><li>9</li><li>4</li></ol><details><summary>Show answer</summary><p><b>B. 20</b></p><p>A cross join pairs every row of A with every row of B: 4 × 5 = 20.</p></details></div><div class="qa"><p class="lv">5 · Understand</p><p>In ACID, what does the I stand for?</p><ol><li>Indexing</li><li>Isolation</li><li>Integrity</li><li>Idempotence</li></ol><details><summary>Show answer</summary><p><b>B. Isolation</b></p><p>Isolation means concurrent transactions do not see each other's intermediate states.</p></details></div><div class="qa"><p class="lv">6 · Apply</p><p>Which clause filters groups after GROUP BY?</p><ol><li>WHERE</li><li>ORDER BY</li><li>DISTINCT</li><li>HAVING</li></ol><details><summary>Show answer</summary><p><b>D. HAVING</b></p><p>WHERE filters rows before grouping. HAVING filters the grouped results, so it can use aggregates.</p></details></div><div class="qa"><p class="lv">7 · Analyze</p><p>customers has 10 rows. 3 customers have no orders; each of the other 7 has exactly 2 orders. How many rows does customers LEFT JOIN orders return?</p><ol><li>14</li><li>20</li><li>10</li><li>17</li></ol><details><summary>Show answer</summary><p><b>D. 17</b></p><p>7 customers × 2 orders = 14 rows, plus 1 row with NULLs for each of the 3 customers without orders: 17.</p></details></div><div class="qa"><p class="lv">8 · Understand</p><p>What is the main benefit of adding an index to a column?</p><ol><li>Automatic normalisation</li><li>Faster inserts</li><li>Less storage use</li><li>Faster lookups on that column</li></ol><details><summary>Show answer</summary><p><b>D. Faster lookups on that column</b></p><p>Indexes speed up searches and joins on the column. They cost extra storage and slow down writes.</p></details></div><div class="qa"><p class="lv">9 · Apply</p><p>Which command removes a table, including its structure?</p><ol><li>REMOVE TABLE t;</li><li>TRUNCATE TABLE t;</li><li>DROP TABLE t;</li><li>DELETE FROM t;</li></ol><details><summary>Show answer</summary><p><b>C. DROP TABLE t;</b></p><p>DROP removes the table definition and data. DELETE and TRUNCATE remove rows but keep the table.</p></details></div><div class="qa"><p class="lv">10 · Analyze</p><p>Relation R(A, B, C) has functional dependencies A → B and B → C. What is the candidate key?</p><ol><li>C</li><li>B</li><li>AB</li><li>A</li></ol><details><summary>Show answer</summary><p><b>D. A</b></p><p>A determines B, and B determines C, so A determines all attributes. Nothing determines A.</p></details></div><div class="qa"><p class="lv">11 · Apply</p><p>How many rows does this query return? The table holds (Lahore, 500), (Lahore, 700), (Quetta, 900), (Karachi, 300).</p><pre><code>SELECT city, SUM(amount)
+FROM orders
+GROUP BY city
+HAVING SUM(amount) &gt; 800;</code></pre><ol><li>2</li><li>1</li><li>4</li><li>3</li></ol><details><summary>Show answer</summary><p><b>A. 2</b></p><p>The sums are Lahore 1200, Quetta 900 and Karachi 300. Two groups pass the HAVING condition.</p></details></div><div class="qa"><p class="lv">12 · Analyze</p><p>Two clerks read "1 seat left" at the same moment and both sell it. Which change prevents this?</p><ol><li>Take a backup before each sale</li><li>Show the seat count in larger text</li><li>Add an index on the seats column</li><li>Lock the row when it is read for sale</li></ol><details><summary>Show answer</summary><p><b>D. Lock the row when it is read for sale</b></p><p>This is a lost update. Locking the row (for example with SELECT ... FOR UPDATE) makes the second clerk wait and then see 0 seats.</p></details></div><div class="qa"><p class="lv">13 · Evaluate</p><p>A university must record fee payments, where a payment and its ledger entry must both succeed or both fail. What is the best reason to choose a relational database here?</p><ol><li>Transactions keep both changes together</li><li>It never needs backups</li><li>It is always faster than other databases</li><li>It stores data in tables, which look tidy</li></ol><details><summary>Show answer</summary><p><b>A. Transactions keep both changes together</b></p><p>Atomic transactions are the property the scenario needs. The other statements are false or irrelevant.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>An index exists on created_at, but this query still scans the whole table. Which rewrite allows an ordinary index to be used?</p><pre><code>SELECT * FROM orders
+WHERE YEAR(created_at) = 2026;</code></pre><ol><li>WHERE created_at &gt;= '2026-01-01' AND created_at &lt; '2027-01-01'</li><li>WHERE YEAR(created_at) IN (2026)</li><li>WHERE created_at LIKE '%2026%'</li><li>HAVING YEAR(created_at) = 2026</li></ol><details><summary>Show answer</summary><p><b>A. WHERE created_at &gt;= '2026-01-01' AND created_at &lt; '2027-01-01'</b></p><p>The function hides the column from the index. A plain range on the column allows an index range scan.</p></details></div><div class="qa"><p class="lv">15 · Apply</p><p>A table has 10 rows, and <code>phone</code> is NULL in 3 of them. What does <code>SELECT COUNT(phone)</code> return?</p><ol><li>7</li><li>10</li><li>3</li><li>NULL</li></ol><details><summary>Show answer</summary><p><b>A. 7</b></p><p>COUNT(column) ignores NULLs. COUNT(*) would return 10.</p></details></div><div class="qa"><p class="lv">16 · Apply</p><p>Enrolment(StudentID, CourseID, StudentName, Grade) has the key {StudentID, CourseID}. Which normal form does it first violate?</p><ol><li>BCNF only</li><li>2NF</li><li>3NF</li><li>1NF</li></ol><details><summary>Show answer</summary><p><b>B. 2NF</b></p><p>StudentName depends on StudentID alone, which is only part of the key. This partial dependency violates 2NF.</p></details></div><div class="pager"><a href="object-oriented-programming.html">← Object Oriented Programming</a><a href="data-structures.html">Data Structures →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#the-order-sql-is-evaluated-in">The order SQL is evaluated in</a><a href="#counting-rows-in-joins">Counting rows in joins</a><a href="#null-is-not-a-value">NULL is not a value</a><a href="#normalisation-as-a-set-of-questions">Normalisation as a set of questions</a><a href="#finding-a-candidate-key">Finding a candidate key</a><a href="#transactions-running-together">Transactions running together</a><a href="#indexes-when-they-help-and-when-they-do-not">Indexes: when they help and when they do not</a><a href="#relational-or-nosql">Relational or NoSQL</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

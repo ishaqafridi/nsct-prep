@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operating Systems | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Operating Systems guide: scheduling, synchronisation, deadlock, paging and effective access time, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/operating-systems.html">
+<meta property="og:title" content="Operating Systems | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Operating Systems guide: scheduling, synchronisation, deadlock, paging and effective access time, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/operating-systems.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Operating Systems", "item": "https://ishaqafridi.github.io/nsct-prep/courses/operating-systems.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Operating Systems</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 9 of 10 · Updated 28 December 2026</span><h1>Operating Systems</h1></div><div class="doc"><article class="prose"><p>Operating Systems had the <strong>lowest</strong> national average of any area in NSCT 2026: 33.8 per cent. That makes it a good place to gain marks. Many questions follow a small number of patterns, and each can be solved with a drawing: a timeline, a frame table or a resource table.</p>
+<h2 id="scheduling-draw-the-timeline">Scheduling: draw the timeline</h2>
+<ul>
+<li>Turnaround time = completion - arrival</li>
+<li>Waiting time = turnaround - CPU burst</li>
+</ul>
+<p><strong>Worked example.</strong> P1, P2 and P3 arrive at time 0 with bursts of 5, 3 and 1. Round Robin, quantum 2.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>0-2</th>
+<th>2-4</th>
+<th>4-5</th>
+<th>5-7</th>
+<th>7-8</th>
+<th>8-9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td>P1</td>
+<td>P2</td>
+<td>P3</td>
+<td>P1</td>
+<td>P2</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Completion times are P1 = 9, P2 = 8 and P3 = 5. Average turnaround = (9 + 8 + 5) / 3 ≈ 7.33. Waiting times are 4, 5 and 4.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First come, first served</td>
+<td>Simple</td>
+<td>Short jobs wait behind a long one</td>
+</tr>
+<tr>
+<td>Shortest job first</td>
+<td>Lowest average waiting time when all jobs are available together</td>
+<td>Long jobs may starve; burst length must be estimated</td>
+</tr>
+<tr>
+<td>Round Robin</td>
+<td>Good response time</td>
+<td>A very small quantum wastes time on switching</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Urgent work first</td>
+<td>Starvation, cured by ageing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="synchronisation">Synchronisation</h2>
+<p><code>counter++</code> looks like one step but is three: load, add, store. If two threads load the same value, one update is lost. Two threads that each add 1,000 times without a lock can finish below 2,000, and the result may differ from run to run. The cure is to make the three steps indivisible, using a mutex or an atomic operation.</p>
+<p>A <strong>mutex</strong> protects a critical section and is released by the thread that took it. A <strong>counting semaphore</strong> tracks a number of identical resources, such as 10 database connections.</p>
+<h2 id="deadlock">Deadlock</h2>
+<p>Four conditions must hold together: mutual exclusion, hold and wait, no preemption, and circular wait. Break any one and deadlock is impossible.</p>
+<p>The usual workplace case: one thread locks account A then B, while another locks B then A. The simplest cure is a <strong>global lock order</strong>, for example always locking the lower account number first. That removes circular wait.</p>
+<h3 id="bankers-algorithm">Banker's algorithm</h3>
+<p>There are 10 units in total and 3 are free.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Allocated</th>
+<th>Maximum</th>
+<th>Need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>3</td>
+<td>9</td>
+<td>6</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2</td>
+<td>7</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 3 free, only P2 can finish. It returns its 2 units, giving 5 free. P3 can now finish, giving 7. Then P1 can finish. The state is <strong>safe</strong>, with the sequence P2, P3, P1. An <em>unsafe</em> state is not necessarily deadlocked; it means that deadlock can no longer be ruled out.</p>
+<h2 id="paging">Paging</h2>
+<p>Page offset bits come from the page size: 4 KB = 2¹² bytes, so 12 bits. The remaining bits of the logical address give the page number.</p>
+<p><strong>Worked example.</strong> With 1,000-byte pages for easy arithmetic, logical address 2,350 is page 2, offset 350. If page 2 is in frame 5, the physical address is 5 × 1,000 + 350 = 5,350.</p>
+<h3 id="effective-access-time">Effective access time</h3>
+<p>A TLB lookup takes 10 ns, memory takes 100 ns, and the hit ratio is 90%.</p>
+<ul>
+<li>Hit: 10 + 100 = 110 ns</li>
+<li>Miss: 10 + 100 + 100 = 210 ns, because the page table is read first</li>
+<li>Average: 0.9 × 110 + 0.1 × 210 = 120 ns</li>
+</ul>
+<h3 id="page-replacement">Page replacement</h3>
+<p>FIFO removes the page that has been in memory longest. LRU removes the page not used for the longest time. Optimal removes the page that will be needed furthest in the future; it cannot be built in practice, but serves as a benchmark. With FIFO, adding frames can sometimes <em>increase</em> faults, which is known as Belady's anomaly.</p>
+<p><strong>Thrashing</strong> occurs when processes have too few frames and spend their time paging. The sign is low CPU use together with heavy disk activity. Starting more processes makes it worse. Reduce the number of active processes or add memory.</p>
+<h2 id="processes-and-threads">Processes and threads</h2>
+<p>Threads of one process share its memory and open files, but each has its own stack and registers. Creating a thread is cheaper, but one faulty thread can crash the whole process. For CPU-heavy work, more threads than cores brings little gain, and the extra switching can slow it down. For work that mostly waits on disk or network, more threads than cores can be sensible.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Computing waiting time without subtracting the arrival time.</li>
+<li>Forgetting the second memory access on a TLB miss.</li>
+<li>Counting only new processes after <code>fork()</code>. Two calls in a row give four processes, including the original.</li>
+<li>Saying that an unsafe state <em>is</em> a deadlock.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Spend four days: scheduling, synchronisation and deadlock, paging, then file systems and disk scheduling. On each day, solve five numeric problems on paper before reading any theory. With a national average this low, steady practice here can lift your total more quickly than polishing a strong subject.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=os">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>Which CPU scheduling algorithm can cause starvation of long processes?</p><ol><li>Round Robin</li><li>Shortest Job First</li><li>First-Come, First-Served</li><li>None of these</li></ol><details><summary>Show answer</summary><p><b>B. Shortest Job First</b></p><p>SJF keeps picking short jobs, so a long job can wait indefinitely if short ones keep arriving.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>Which of these is NOT one of the four necessary conditions for deadlock?</p><ol><li>Hold and wait</li><li>Circular wait</li><li>Mutual exclusion</li><li>Bounded waiting</li></ol><details><summary>Show answer</summary><p><b>D. Bounded waiting</b></p><p>The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Bounded waiting is a requirement for critical-section solutions.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>P1, P2 and P3 arrive at time 0 in that order with burst times 24, 3 and 3 ms. Under FCFS, what is the average waiting time?</p><ol><li>3 ms</li><li>17 ms</li><li>10 ms</li><li>27 ms</li></ol><details><summary>Show answer</summary><p><b>B. 17 ms</b></p><p>Waiting times are 0, 24 and 27. The average is 51 / 3 = 17 ms.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>P1, P2 and P3 all arrive at time 0 with burst times 24, 3 and 3 ms. Under non-preemptive SJF, what is the average waiting time?</p><ol><li>3 ms</li><li>6 ms</li><li>17 ms</li><li>9 ms</li></ol><details><summary>Show answer</summary><p><b>A. 3 ms</b></p><p>SJF runs the 3 ms jobs first. Waiting times are 0, 3 and 6, so the average is 3 ms.</p></details></div><div class="qa"><p class="lv">5 · Understand</p><p>When does a page fault occur?</p><ol><li>When a page is written to disk</li><li>When two processes share a page</li><li>When a referenced page is not in main memory</li><li>When the CPU cache is full</li></ol><details><summary>Show answer</summary><p><b>C. When a referenced page is not in main memory</b></p><p>The MMU raises a page fault when the page being accessed is not loaded in a physical frame. The OS then loads it from disk.</p></details></div><div class="qa"><p class="lv">6 · Apply</p><p>With 4 KB pages, how many bits of a logical address form the page offset?</p><ol><li>12</li><li>14</li><li>32</li><li>10</li></ol><details><summary>Show answer</summary><p><b>A. 12</b></p><p>4 KB is 4,096 = 2¹² bytes, so 12 bits address a byte within a page.</p></details></div><div class="qa"><p class="lv">7 · Analyze</p><p>Using FIFO replacement with 3 empty frames, how many page faults occur for the reference string 1, 2, 3, 4, 1, 2?</p><ol><li>4</li><li>6</li><li>3</li><li>5</li></ol><details><summary>Show answer</summary><p><b>B. 6</b></p><p>1, 2, 3 fault while filling frames. 4 evicts 1, then 1 evicts 2, then 2 evicts 3. Every reference faults: 6.</p></details></div><div class="qa"><p class="lv">8 · Understand</p><p>A process calls wait() (P) on a semaphore whose value is 0. What happens?</p><ol><li>The process blocks until another process signals</li><li>The value becomes 1</li><li>Nothing; wait() is ignored</li><li>The process is terminated</li></ol><details><summary>Show answer</summary><p><b>A. The process blocks until another process signals</b></p><p>wait() can only proceed when the value is positive. Otherwise the caller is blocked until a signal() increments it.</p></details></div><div class="qa"><p class="lv">9 · Understand</p><p>What is thrashing?</p><ol><li>A deadlock between two threads</li><li>Heavy paging that leaves little time for useful work</li><li>A disk scheduling algorithm</li><li>A CPU overheating condition</li></ol><details><summary>Show answer</summary><p><b>B. Heavy paging that leaves little time for useful work</b></p><p>When processes lack enough frames, they fault constantly. The system spends most of its time swapping pages.</p></details></div><div class="qa"><p class="lv">10 · Analyze</p><p>How many processes exist after this code runs, including the original?</p><pre><code>fork();
+fork();</code></pre><ol><li>4</li><li>3</li><li>8</li><li>2</li></ol><details><summary>Show answer</summary><p><b>A. 4</b></p><p>The first fork makes 2 processes. Each of them runs the second fork, giving 4.</p></details></div><div class="qa"><p class="lv">11 · Apply</p><p>P1, P2 and P3 arrive at time 0, in that order, with bursts of 5, 3 and 1. With Round Robin and a quantum of 2, when does P2 finish?</p><ol><li>7</li><li>5</li><li>8</li><li>9</li></ol><details><summary>Show answer</summary><p><b>C. 8</b></p><p>The order is P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–9. P2 finishes at 8.</p></details></div><div class="qa"><p class="lv">12 · Analyze</p><p>A TLB lookup takes 10 ns, a memory access takes 100 ns, and the TLB hit ratio is 90%. With a one-level page table, what is the effective access time?</p><ol><li>130 ns</li><li>110 ns</li><li>210 ns</li><li>120 ns</li></ol><details><summary>Show answer</summary><p><b>D. 120 ns</b></p><p>A hit costs 110 ns and a miss costs 210 ns. 0.9 × 110 + 0.1 × 210 = 120 ns.</p></details></div><div class="qa"><p class="lv">13 · Analyze</p><p>Two threads each run <code>counter++</code> 1,000 times on a shared variable without a lock. What can be said about the final value?</p><ol><li>It may be less than 2000</li><li>It may be more than 2000</li><li>It is always 1000</li><li>It is always 2000</li></ol><details><summary>Show answer</summary><p><b>A. It may be less than 2000</b></p><p>counter++ is a load, an add and a store. When these interleave, some updates are lost.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>Thread 1 locks account A then B. Thread 2 locks B then A. Both sometimes hang. Which change removes the cause?</p><ol><li>Use a longer time slice</li><li>Add more CPU cores</li><li>Make every thread lock accounts in the same order</li><li>Give Thread 1 a higher priority</li></ol><details><summary>Show answer</summary><p><b>C. Make every thread lock accounts in the same order</b></p><p>A fixed lock order makes a circular wait impossible, so this deadlock cannot occur.</p></details></div><div class="qa"><p class="lv">15 · Apply</p><p>Three units are free. P1 holds 3 and may need 6 more, P2 holds 2 and may need 2 more, and P3 holds 2 and may need 5 more. Which is a safe sequence?</p><ol><li>P2, P3, P1</li><li>P2, P1, P3</li><li>P1, P2, P3</li><li>P3, P2, P1</li></ol><details><summary>Show answer</summary><p><b>A. P2, P3, P1</b></p><p>P2 can finish with 3 free, leaving 5. P3 then finishes, leaving 7. P1 then has the 6 it needs.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>An image-processing service on an 8-core server runs 200 CPU-heavy threads and is slower than expected. What should be tried first?</p><ol><li>Raise the number of threads to 400</li><li>Limit the pool to about the number of cores</li><li>Turn off virtual memory</li><li>Move the threads to separate terminals</li></ol><details><summary>Show answer</summary><p><b>B. Limit the pool to about the number of cores</b></p><p>Only 8 threads can compute at once. The rest add context switching and cache misses.</p></details></div><div class="pager"><a href="software-engineering.html">← Software Engineering</a><a href="analysis-of-algorithms.html">Analysis of Algorithms →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#scheduling-draw-the-timeline">Scheduling: draw the timeline</a><a href="#synchronisation">Synchronisation</a><a href="#deadlock">Deadlock</a><a href="#paging">Paging</a><a href="#processes-and-threads">Processes and threads</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programming Fundamentals | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Programming Fundamentals guide: tracing code, integer division, arrays, references, recursion and memory, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/programming-fundamentals.html">
+<meta property="og:title" content="Programming Fundamentals | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Programming Fundamentals guide: tracing code, integer division, arrays, references, recursion and memory, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/programming-fundamentals.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Programming Fundamentals", "item": "https://ishaqafridi.github.io/nsct-prep/courses/programming-fundamentals.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Programming Fundamentals</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 1 of 10 · Updated 28 December 2026</span><h1>Programming Fundamentals</h1></div><div class="doc"><article class="prose"><p>Programming Fundamentals is the first block of Section I, and the other code-based courses lean on it. The questions rarely ask for definitions. They show you a short fragment in C, C++, Java or Python and ask what it prints, why it is wrong, or which fix is right. The skill to train is <strong>tracing</strong>: running code by hand without guessing.</p>
+<h2 id="trace-with-a-table-not-in-your-head">Trace with a table, not in your head</h2>
+<p>Most wrong answers come from skipping a step. Write one column per variable and one row per loop pass.</p>
+<pre><code class="language-python">total = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue
+    total += i * i
+print(total)
+</code></pre>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>i</th>
+<th>i % 2 == 0?</th>
+<th>total after the pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>no</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>yes, skipped</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>no</td>
+<td>10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>yes, skipped</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>no</td>
+<td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p>The output is 35. The table also protects you from the usual slip: <code>range(1, 6)</code> stops at 5, not 6.</p>
+<h2 id="integer-division-and-type-conversion">Integer division and type conversion</h2>
+<p>In C, C++ and Java, dividing two integers discards the fraction <strong>before</strong> the result is stored anywhere.</p>
+<pre><code class="language-cpp">int marks = 7, papers = 2;
+double avg = marks / papers;            // 3.0, not 3.5
+double ok  = (double) marks / papers;   // 3.5
+</code></pre>
+<p>Declaring <code>avg</code> as <code>double</code> does not help, because the division has already happened in integers. Convert one operand first. Python behaves differently: <code>/</code> always gives a float, and <code>//</code> rounds down, so <code>-7 // 2</code> is <code>-4</code> while C++ gives <code>-3</code>.</p>
+<h2 id="arrays-memory-and-addresses">Arrays, memory and addresses</h2>
+<p>An array sits in one continuous block. For a two-dimensional array stored row by row:</p>
+<p><code>address(m[r][c]) = base + (r × columns + c) × element size</code></p>
+<p><strong>Worked example.</strong> <code>int m[4][5]</code> starts at address 1000 and an <code>int</code> takes 4 bytes. Where is <code>m[2][3]</code>? Skip two full rows of 5, then 3 more elements: 13 elements × 4 bytes = 52. The address is 1052. Note that the number of rows never appears in the formula.</p>
+<p>Pointer arithmetic follows the same idea. If <code>p</code> points to an <code>int</code>, then <code>p + 2</code> moves two integers forward, which is 8 bytes, not 2.</p>
+<h2 id="passing-values-and-references">Passing values and references</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Does the caller see the change?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C++ parameter <code>int x</code></td>
+<td>No, the function has a copy</td>
+</tr>
+<tr>
+<td>C++ parameter <code>int &amp;x</code></td>
+<td>Yes, <code>x</code> is another name for the caller's variable</td>
+</tr>
+<tr>
+<td>Java or Python: the function changes the object itself</td>
+<td>Yes, both names refer to the same object</td>
+</tr>
+<tr>
+<td>Java or Python: the function assigns a new object to the parameter</td>
+<td>No, only the local name moves</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two rows cause the most confusion. In Python, <code>items.append(4)</code> inside a function is visible outside it. <code>items = [4]</code> is not.</p>
+<h2 id="recursion-and-the-call-stack">Recursion and the call stack</h2>
+<p>Every call gets its own frame. Code before the recursive call runs on the way down; code after it runs on the way back up.</p>
+<pre><code class="language-python">def show(n):
+    if n == 0:
+        return
+    show(n - 1)
+    print(n, end=&quot; &quot;)
+
+show(3)      # prints 1 2 3
+</code></pre>
+<p>Move the <code>print</code> above the recursive call and the output becomes <code>3 2 1</code>. When you see recursion, first find the base case, then ask which side of the call the work is on.</p>
+<h2 id="dynamic-memory-and-files">Dynamic memory and files</h2>
+<p>Memory obtained with <code>new</code> or <code>malloc</code> stays allocated until it is released. A server that forgets to release a small buffer on each request works in testing and fails after hours of traffic. In modern C++ the usual cure is a container such as <code>std::vector</code>, which frees its own memory.</p>
+<p>The same thinking applies to files. If a log is larger than RAM, read it line by line and keep only the running count. Loading the whole file first is the design error the question is looking for.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Reading <code>&lt;=</code> as <code>&lt;</code>, which changes the number of passes by one.</li>
+<li>Forgetting that an array of size <code>n</code> has a last index of <code>n - 1</code>.</li>
+<li>Mixing up <code>=</code> and <code>==</code> in C and C++ conditions.</li>
+<li>Assuming that strings compare by content with <code>==</code> in Java. Use <code>equals()</code>.</li>
+<li>Assuming a Python default argument such as <code>L=[]</code> is new on every call. It is created once.</li>
+</ul>
+<h2 id="how-to-revise-it-in-three-sittings">How to revise it in three sittings</h2>
+<ol>
+<li>Trace ten short fragments on paper, then run them and compare.</li>
+<li>Rewrite two of your old lab programs in a second language from the allowed list. Differences in division, strings and references will stand out.</li>
+<li>Take the questions below without running any code. For each miss, write the exact line where your trace went wrong.</li>
+</ol><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=pf">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>In Python 3, what does <code>7 // 2</code> evaluate to?</p><ol><li>3.0</li><li>4</li><li>3</li><li>3.5</li></ol><details><summary>Show answer</summary><p><b>C. 3</b></p><p><code>//</code> is floor division. With two integers it returns an int, so 7 // 2 is 3.</p></details></div><div class="qa"><p class="lv">2 · Apply</p><p>What does this Java code print?</p><pre><code>String s1 = "hi";
+String s2 = new String("hi");
+System.out.println(s1 == s2);</code></pre><ol><li>hi</li><li>false</li><li>Compilation error</li><li>true</li></ol><details><summary>Show answer</summary><p><b>B. false</b></p><p><code>==</code> compares object references. <code>new String</code> creates a separate object, so the references differ. Use <code>equals()</code> to compare contents.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>What is printed by this C++ code?</p><pre><code>int x = 5;
+int &amp;r = x;
+r++;
+cout &lt;&lt; x;</code></pre><ol><li>6</li><li>Address of x</li><li>Undefined behaviour</li><li>5</li></ol><details><summary>Show answer</summary><p><b>A. 6</b></p><p><code>r</code> is a reference (an alias) to <code>x</code>, so incrementing <code>r</code> increments <code>x</code>.</p></details></div><div class="qa"><p class="lv">4 · Analyze</p><p>What does the final line print?</p><pre><code>def f(a, L=[]):
+    L.append(a)
+    return L
+
+f(1)
+print(f(2))</code></pre><ol><li>Error</li><li>[1]</li><li>[2]</li><li>[1, 2]</li></ol><details><summary>Show answer</summary><p><b>D. [1, 2]</b></p><p>Default arguments are evaluated once, when the function is defined. The same list is reused across calls, so it holds 1 and then 2.</p></details></div><div class="qa"><p class="lv">5 · Apply</p><p>How many times does this loop body run?</p><pre><code>for (int i = 0; i &lt; 10; i += 3) {
+    count++;
+}</code></pre><ol><li>4</li><li>5</li><li>3</li><li>10</li></ol><details><summary>Show answer</summary><p><b>A. 4</b></p><p>i takes the values 0, 3, 6 and 9. At 12 the condition fails, so the body runs 4 times.</p></details></div><div class="qa"><p class="lv">6 · Analyze</p><p>What does this Python code print?</p><pre><code>a = [1, 2, 3]
+b = a
+b.append(4)
+print(len(a))</code></pre><ol><li>Error</li><li>3</li><li>4</li><li>None</li></ol><details><summary>Show answer</summary><p><b>C. 4</b></p><p><code>b = a</code> copies the reference, not the list. Both names point to the same list, which now has 4 items.</p></details></div><div class="qa"><p class="lv">7 · Apply</p><p>In C++, after <code>int arr[5] = {1, 2};</code>, what is the value of <code>arr[3]</code>?</p><ol><li>0</li><li>Compilation error</li><li>2</li><li>Garbage value</li></ol><details><summary>Show answer</summary><p><b>A. 0</b></p><p>With a partial initialiser list, the remaining elements are value-initialised to 0.</p></details></div><div class="qa"><p class="lv">8 · Analyze</p><p>What does <code>f(7)</code> return?</p><pre><code>int f(int n) {
+    return n &lt;= 1 ? 1 : n * f(n - 2);
+}</code></pre><ol><li>35</li><li>105</li><li>5040</li><li>48</li></ol><details><summary>Show answer</summary><p><b>B. 105</b></p><p>f(7) = 7 × 5 × 3 × f(1) = 7 × 5 × 3 × 1 = 105.</p></details></div><div class="qa"><p class="lv">9 · Analyze</p><p>A report shows an average of 3 instead of 3.5. Which change fixes this C++ line?</p><pre><code>int total = 7, n = 2;
+double avg = total / n;</code></pre><ol><li>Write (double) total / n</li><li>Write (double)(total / n)</li><li>Declare avg as float</li><li>Print avg with more decimals</li></ol><details><summary>Show answer</summary><p><b>A. Write (double) total / n</b></p><p>Both operands are integers, so the fraction is lost before the assignment. Converting one operand first gives 3.5. Converting the finished quotient is too late.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>What does this Python code print?</p><pre><code>s = "NSCT2027"
+print(s[1:4])</code></pre><ol><li>SCT2</li><li>NSC</li><li>CT2</li><li>SCT</li></ol><details><summary>Show answer</summary><p><b>D. SCT</b></p><p>Indexing starts at 0 and the end index is excluded, so the slice holds positions 1, 2 and 3.</p></details></div><div class="qa"><p class="lv">11 · Analyze</p><p>What does this C++ code print?</p><pre><code>int a[] = {10, 20, 30, 40};
+int *p = a + 1;
+cout &lt;&lt; *(p + 2);</code></pre><ol><li>40</li><li>20</li><li>32</li><li>30</li></ol><details><summary>Show answer</summary><p><b>A. 40</b></p><p>p points to a[1]. Moving two integers forward reaches a[3], which is 40.</p></details></div><div class="qa"><p class="lv">12 · Apply</p><p><code>int m[4][5]</code> is stored row by row from address 1000, and an int takes 4 bytes. What is the address of <code>m[2][3]</code>?</p><ol><li>1013</li><li>1060</li><li>1044</li><li>1052</li></ol><details><summary>Show answer</summary><p><b>D. 1052</b></p><p>Skip 2 rows of 5 plus 3 elements = 13 elements. 13 × 4 = 52, so the address is 1052.</p></details></div><div class="qa"><p class="lv">13 · Analyze</p><p>What does this C++ program print?</p><pre><code>void swap2(int a, int b) {
+    int t = a; a = b; b = t;
+}
+// in main:
+int x = 1, y = 2;
+swap2(x, y);
+cout &lt;&lt; x &lt;&lt; y;</code></pre><ol><li>12</li><li>22</li><li>11</li><li>21</li></ol><details><summary>Show answer</summary><p><b>A. 12</b></p><p>The parameters are copies, so x and y are unchanged. Reference parameters would be needed to swap them.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>What does <code>f(3)</code> print?</p><pre><code>def f(n):
+    if n == 0:
+        return
+    f(n - 1)
+    print(n, end=" ")</code></pre><ol><li>3</li><li>1 2 3</li><li>0 1 2 3</li><li>3 2 1</li></ol><details><summary>Show answer</summary><p><b>B. 1 2 3</b></p><p>The print comes after the recursive call, so it runs as the stack unwinds, starting from the deepest call.</p></details></div><div class="qa"><p class="lv">15 · Evaluate</p><p>A C++ service allocates a buffer with <code>new</code> for each request and slows down after several hours. Memory use climbs steadily. Which change best addresses the cause?</p><ol><li>Restart the service every night</li><li>Use std::vector so the buffer is freed automatically</li><li>Add more RAM to the server</li><li>Make the buffer a little smaller</li></ol><details><summary>Show answer</summary><p><b>B. Use std::vector so the buffer is freed automatically</b></p><p>The pattern shows a memory leak. A vector releases its memory when it goes out of scope. The other options only delay the failure.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>You must count lines containing ERROR in a 5 GB log on a machine with 2 GB of RAM. Which approach is best?</p><ol><li>Read one line at a time and keep a counter</li><li>Sort the file first, then search</li><li>Read the whole file into a string, then search</li><li>Load all lines into a list, then loop</li></ol><details><summary>Show answer</summary><p><b>A. Read one line at a time and keep a counter</b></p><p>Reading line by line needs memory for one line and one counter. Loading the whole file, as a string or as a list, needs more memory than the machine has.</p></details></div><div class="pager"><span></span><a href="object-oriented-programming.html">Object Oriented Programming →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#trace-with-a-table-not-in-your-head">Trace with a table, not in your head</a><a href="#integer-division-and-type-conversion">Integer division and type conversion</a><a href="#arrays-memory-and-addresses">Arrays, memory and addresses</a><a href="#passing-values-and-references">Passing values and references</a><a href="#recursion-and-the-call-stack">Recursion and the call stack</a><a href="#dynamic-memory-and-files">Dynamic memory and files</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it-in-three-sittings">How to revise it in three sittings</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

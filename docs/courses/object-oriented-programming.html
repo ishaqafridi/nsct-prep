@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object Oriented Programming | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 OOP guide: virtual functions, constructors, composition and inheritance, interfaces and exceptions, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/object-oriented-programming.html">
+<meta property="og:title" content="Object Oriented Programming | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 OOP guide: virtual functions, constructors, composition and inheritance, interfaces and exceptions, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/object-oriented-programming.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Object Oriented Programming", "item": "https://ishaqafridi.github.io/nsct-prep/courses/object-oriented-programming.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Object Oriented Programming</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 2 of 10 · Updated 28 December 2026</span><h1>Object Oriented Programming</h1></div><div class="doc"><article class="prose"><p>Object Oriented Programming questions test whether you can predict what an object will do and judge whether a design will survive change. Expect short C++ or Java classes, and scenarios asking which relationship or structure fits. If you revise only two topics, choose <strong>dynamic dispatch</strong> and <strong>composition versus inheritance</strong>.</p>
+<h2 id="static-type-and-dynamic-type">Static type and dynamic type</h2>
+<p>Take this C++ code:</p>
+<pre><code class="language-cpp">class Account {
+public:
+    void label()         { cout &lt;&lt; &quot;Account &quot;; }
+    virtual void fee()   { cout &lt;&lt; &quot;0 &quot;; }
+};
+class Business : public Account {
+public:
+    void label()         { cout &lt;&lt; &quot;Business &quot;; }
+    void fee() override  { cout &lt;&lt; &quot;500 &quot;; }
+};
+
+Account *a = new Business();
+a-&gt;label();   // Account
+a-&gt;fee();     // 500
+</code></pre>
+<p>The pointer has static type <code>Account</code>, but it points to a <code>Business</code> object. A normal function is chosen from the <strong>static</strong> type, so <code>label()</code> prints <code>Account</code>. A virtual function is chosen from the <strong>actual object</strong>, so <code>fee()</code> prints <code>500</code>. In Java, ordinary instance methods behave like virtual functions by default.</p>
+<p>Overloading is different again. The compiler picks the overloaded version from the declared types of the arguments. With <code>show(Object)</code> and <code>show(String)</code>, calling <code>show(o)</code> where <code>Object o = "hi"</code> selects <code>show(Object)</code>.</p>
+<h2 id="construction-and-destruction-order">Construction and destruction order</h2>
+<p>Base constructors run first, then the derived constructor. Destructors run in the reverse order. This leads to a common defect:</p>
+<blockquote>
+<p>If you delete a derived object through a base pointer and the base destructor is not <code>virtual</code>, the behaviour is undefined. In practice the derived part is usually not cleaned up.</p>
+</blockquote>
+<p>Rule to remember: a class meant to be used through a base pointer needs a virtual destructor.</p>
+<h2 id="relationships-between-classes">Relationships between classes</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inheritance</td>
+<td>is a</td>
+<td>A savings account is an account</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>owns; the part dies with the whole</td>
+<td>An order and its order lines</td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td>has, but the part lives on</td>
+<td>A department and its lecturers</td>
+</tr>
+<tr>
+<td>Association</td>
+<td>uses or knows</td>
+<td>A student and a library</td>
+</tr>
+</tbody>
+</table></div>
+<p>To separate composition from aggregation, ask: <em>if I delete the whole, should the part disappear?</em> Delete an order and its lines are meaningless. Close a department and the lecturers still exist.</p>
+<h2 id="prefer-composition-when-is-a-is-not-true">Prefer composition when "is a" is not true</h2>
+<p>Suppose a developer writes <code>class Stack extends ArrayList</code>. It saves a few lines, but every <code>ArrayList</code> method becomes public on the stack, so any caller can remove an item from the middle. The class no longer guarantees last in, first out. Holding a private list inside <code>Stack</code> and exposing only <code>push</code>, <code>pop</code> and <code>peek</code> keeps the rule safe.</p>
+<h2 id="interfaces-and-change">Interfaces and change</h2>
+<p>Imagine a checkout that supports three payment methods through a long <code>if</code> chain. Each new method means editing and retesting the checkout. If the checkout depends on an interface, <code>PaymentMethod</code>, with one method <code>pay(amount)</code>, then a new option is a new class. The tested code stays closed to modification. When a question mentions "adding new types without changing existing code", look for the interface or polymorphism option.</p>
+<p>An <strong>abstract class</strong> can hold shared state and partly finished behaviour. An <strong>interface</strong> describes a capability. Neither can be instantiated directly.</p>
+<h2 id="copying-objects-that-own-memory">Copying objects that own memory</h2>
+<p>A C++ class that holds a raw pointer gets a default copy constructor that copies only the address. Two objects then point to one block, and both destructors try to free it. The remedy is a proper copy constructor, assignment operator and destructor (the "rule of three"), or using <code>std::vector</code> or <code>std::string</code> so that no manual work is needed.</p>
+<h2 id="exceptions">Exceptions</h2>
+<pre><code class="language-java">try {
+    System.out.print(&quot;A &quot;);
+    int x = 10 / 0;
+    System.out.print(&quot;B &quot;);
+} catch (ArithmeticException e) {
+    System.out.print(&quot;C &quot;);
+} finally {
+    System.out.print(&quot;D &quot;);
+}
+</code></pre>
+<p>The output is <code>A C D</code>. Control leaves the <code>try</code> block at the failing line, so <code>B</code> never prints, and <code>finally</code> runs whether or not something was thrown.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Treating overloading and overriding as the same thing. Overloading changes the parameters; overriding replaces inherited behaviour.</li>
+<li>Expecting a static data member to be separate for each object. There is one copy for the whole class.</li>
+<li>Calling every "has" relationship composition.</li>
+<li>Thinking that private members are not inherited. They exist in the derived object but cannot be accessed by name.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Pick one small system you know, such as a hostel mess or a bus booking desk. Draw five classes, label each relationship from the table above, then ask what would change if a new type were added. That exercise covers most of the Evaluate-level questions in this course.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=oop">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>A subclass provides its own version of a method already defined in its parent class. What is this called?</p><ol><li>Method overriding</li><li>Method overloading</li><li>Abstraction</li><li>Encapsulation</li></ol><details><summary>Show answer</summary><p><b>A. Method overriding</b></p><p>Overriding replaces a parent method in a subclass, giving runtime polymorphism. Overloading means same name with different parameters.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>Which Java keyword stops a class from being subclassed?</p><ol><li>private</li><li>sealed only</li><li>final</li><li>static</li></ol><details><summary>Show answer</summary><p><b>C. final</b></p><p>A <code>final</code> class cannot be extended. (Java 17 also has <code>sealed</code>, which restricts rather than forbids subclassing.)</p></details></div><div class="qa"><p class="lv">3 · Understand</p><p>What is printed when a <code>Derived</code> object is created?</p><pre><code>struct Base    { Base()    { cout &lt;&lt; "B"; } };
+struct Derived : Base {
+    Derived() { cout &lt;&lt; "D"; }
+};</code></pre><ol><li>DB</li><li>D</li><li>BD</li><li>B</li></ol><details><summary>Show answer</summary><p><b>C. BD</b></p><p>The base part is constructed first, then the derived part.</p></details></div><div class="qa"><p class="lv">4 · Analyze</p><p>A <code>Shape*</code> points to a <code>Circle</code> that owns memory. Running <code>delete shape;</code> never calls the Circle destructor. What is the correct fix?</p><ol><li>Use a static destructor</li><li>Make the Circle destructor private</li><li>Call delete twice</li><li>Make the Shape destructor virtual</li></ol><details><summary>Show answer</summary><p><b>D. Make the Shape destructor virtual</b></p><p>Without a virtual destructor in the base class, deleting through a base pointer is undefined behaviour, and the derived cleanup is usually skipped.</p></details></div><div class="qa"><p class="lv">5 · Analyze</p><p>What does this C++ code print?</p><pre><code>class A { public:
+    void show() { cout &lt;&lt; "A"; } };
+class B : public A { public:
+    void show() { cout &lt;&lt; "B"; } };
+
+A *p = new B();
+p-&gt;show();</code></pre><ol><li>Compilation error</li><li>B</li><li>A</li><li>AB</li></ol><details><summary>Show answer</summary><p><b>C. A</b></p><p>show() is not virtual, so the call is chosen from the pointer's type, A.</p></details></div><div class="qa"><p class="lv">6 · Understand</p><p>A BankAccount class keeps <code>balance</code> private and allows changes only through deposit() and withdraw(). What does this mainly protect?</p><ol><li>The class from being inherited</li><li>The object's rules, such as no negative balance</li><li>The speed of the program</li><li>The source code from being read</li></ol><details><summary>Show answer</summary><p><b>B. The object's rules, such as no negative balance</b></p><p>This is encapsulation. All changes pass through methods that can enforce the rules.</p></details></div><div class="qa"><p class="lv">7 · Apply</p><p>What does this Java code print?</p><pre><code>class Token {
+    static int count = 0;
+    Token() { count++; }
+}
+// in main:
+new Token(); new Token(); new Token();
+System.out.println(Token.count);</code></pre><ol><li>3</li><li>Compilation error</li><li>0</li><li>1</li></ol><details><summary>Show answer</summary><p><b>A. 3</b></p><p>A static field is shared by the whole class, so all three constructor calls increase the same counter.</p></details></div><div class="qa"><p class="lv">8 · Understand</p><p>An Order contains OrderLines that have no meaning once the order is deleted. Which relationship is this?</p><ol><li>Dependency</li><li>Composition</li><li>Aggregation</li><li>Inheritance</li></ol><details><summary>Show answer</summary><p><b>B. Composition</b></p><p>In composition the part's lifetime is tied to the whole. In aggregation the part could live on independently.</p></details></div><div class="qa"><p class="lv">9 · Evaluate</p><p>A developer writes <code>class Stack extends ArrayList</code> to save time. What is the strongest objection?</p><ol><li>ArrayList cannot store objects</li><li>Inheritance is always slower than composition</li><li>Java does not allow a class to extend ArrayList</li><li>Callers can use inherited methods to remove items from the middle</li></ol><details><summary>Show answer</summary><p><b>D. Callers can use inherited methods to remove items from the middle</b></p><p>Inheriting exposes every list method, so last-in, first-out is no longer guaranteed. A private list inside Stack avoids this.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>In Java, <code>Vehicle</code> is an abstract class. What happens with <code>Vehicle v = new Vehicle();</code>?</p><ol><li>It fails to compile</li><li>It returns null</li><li>It creates an empty object</li><li>It throws an exception at run time</li></ol><details><summary>Show answer</summary><p><b>A. It fails to compile</b></p><p>An abstract class cannot be instantiated, and the compiler rejects the statement.</p></details></div><div class="qa"><p class="lv">11 · Analyze</p><p>What does this Java code print?</p><pre><code>static void show(Object o) { System.out.print("Object"); }
+static void show(String s) { System.out.print("String"); }
+// in main:
+Object x = "hello";
+show(x);</code></pre><ol><li>Compilation error: ambiguous call</li><li>String</li><li>Object</li><li>hello</li></ol><details><summary>Show answer</summary><p><b>C. Object</b></p><p>Overloads are chosen at compile time from the declared type. x is declared as Object.</p></details></div><div class="qa"><p class="lv">12 · Apply</p><p>What does this Java code print?</p><pre><code>try {
+    System.out.print("A");
+    int x = 10 / 0;
+    System.out.print("B");
+} catch (ArithmeticException e) {
+    System.out.print("C");
+} finally {
+    System.out.print("D");
+}</code></pre><ol><li>AD</li><li>ABCD</li><li>ACD</li><li>AC</li></ol><details><summary>Show answer</summary><p><b>C. ACD</b></p><p>The division throws, so B is skipped. The catch block runs, and then finally always runs.</p></details></div><div class="qa"><p class="lv">13 · Apply</p><p>Given this C++ template, what happens with the call <code>big(3, 4.5)</code>?</p><pre><code>template &lt;class T&gt;
+T big(T a, T b) { return a &gt; b ? a : b; }</code></pre><ol><li>It returns 4.5</li><li>It returns 3</li><li>It returns 4</li><li>It fails to compile</li></ol><details><summary>Show answer</summary><p><b>D. It fails to compile</b></p><p>T would have to be both int and double, so deduction fails. Writing big&lt;double&gt;(3, 4.5) works.</p></details></div><div class="qa"><p class="lv">14 · Understand</p><p>In C++, what does <code>const</code> promise in <code>int size() const;</code>?</p><ol><li>The function cannot be overridden</li><li>The function does not modify the object's ordinary data members</li><li>The function always returns the same number</li><li>The function runs at compile time</li></ol><details><summary>Show answer</summary><p><b>B. The function does not modify the object's ordinary data members</b></p><p>A const member function cannot change non-mutable members, so it may be called on const objects.</p></details></div><div class="qa"><p class="lv">15 · Evaluate</p><p>A checkout must support new payment methods every few months without editing tested code. Which design fits best?</p><ol><li>A global variable naming the current method</li><li>A longer if-else chain in the checkout</li><li>A PaymentMethod interface with one class per method</li><li>A copy of the checkout class for each method</li></ol><details><summary>Show answer</summary><p><b>C. A PaymentMethod interface with one class per method</b></p><p>The checkout depends only on the interface, so a new method is a new class and existing code stays untouched.</p></details></div><div class="qa"><p class="lv">16 · Analyze</p><p>A C++ class holds a raw pointer and frees it in its destructor. It has no copy constructor. Copying an object and then destroying both crashes. Why?</p><ol><li>The original object is moved, not copied</li><li>Constructors may not allocate memory</li><li>Destructors run before constructors</li><li>The copy has no memory of its own, so the same block is freed twice</li></ol><details><summary>Show answer</summary><p><b>D. The copy has no memory of its own, so the same block is freed twice</b></p><p>The default copy duplicates only the address. Both destructors then release the same block.</p></details></div><div class="pager"><a href="programming-fundamentals.html">← Programming Fundamentals</a><a href="database-systems.html">Database Systems →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#static-type-and-dynamic-type">Static type and dynamic type</a><a href="#construction-and-destruction-order">Construction and destruction order</a><a href="#relationships-between-classes">Relationships between classes</a><a href="#prefer-composition-when-is-a-is-not-true">Prefer composition when "is a" is not true</a><a href="#interfaces-and-change">Interfaces and change</a><a href="#copying-objects-that-own-memory">Copying objects that own memory</a><a href="#exceptions">Exceptions</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

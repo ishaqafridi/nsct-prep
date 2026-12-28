@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis of Algorithms | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Analysis of Algorithms guide: growth, recurrences, greedy, dynamic programming and graphs, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/analysis-of-algorithms.html">
+<meta property="og:title" content="Analysis of Algorithms | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Analysis of Algorithms guide: growth, recurrences, greedy, dynamic programming and graphs, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/analysis-of-algorithms.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Analysis of Algorithms", "item": "https://ishaqafridi.github.io/nsct-prep/courses/analysis-of-algorithms.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Analysis of Algorithms</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 10 of 10 · Updated 28 December 2026</span><h1>Analysis of Algorithms</h1></div><div class="doc"><article class="prose"><p>Analysis of Algorithms is now a separate course in Section I, worth the same 10 per cent as any other. It asks three kinds of question: how fast is this, which technique fits, and what does this algorithm do on a small input. All three become manageable once you can count steps.</p>
+<h2 id="counting-loops">Counting loops</h2>
+<pre><code class="language-python">for i in range(n):
+    for j in range(i):
+        work()
+</code></pre>
+<p>The inner loop runs 0, 1, 2, … n-1 times. The sum is n(n-1)/2, so for n = 10 <code>work()</code> runs 45 times. Growth is Θ(n²). If the inner variable <em>doubles</em> each time, it contributes log n in place of n.</p>
+<p>Loops one after another add, and the larger term wins. Nested loops multiply.</p>
+<h2 id="using-growth-to-predict-time">Using growth to predict time</h2>
+<p>A Θ(n²) program takes 2 seconds for 10,000 records. How long for 40,000? The input is 4 times larger, so the time is about 4² = 16 times longer, or 32 seconds. For Θ(n log n) it would be slightly more than 4 times. This simple estimate answers many capacity questions.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>log₂ n</th>
+<th>n log₂ n</th>
+<th>n²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>about 10</td>
+<td>about 10,000</td>
+<td>1,000,000</td>
+</tr>
+<tr>
+<td>1,000,000</td>
+<td>about 20</td>
+<td>about 20 million</td>
+<td>10¹²</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remember the notation: <strong>O</strong> is an upper bound, <strong>Ω</strong> a lower bound, and <strong>Θ</strong> both. Saying that binary search is O(n) is true but not tight.</p>
+<h2 id="recurrences">Recurrences</h2>
+<p>For <code>T(n) = a T(n/b) + f(n)</code>, compare <code>f(n)</code> with <code>n^(log_b a)</code>.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Recurrence</th>
+<th>Result</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T(n/2) + 1</td>
+<td>Θ(log n)</td>
+<td>Binary search</td>
+</tr>
+<tr>
+<td>2T(n/2) + n</td>
+<td>Θ(n log n)</td>
+<td>Merge sort</td>
+</tr>
+<tr>
+<td>2T(n/2) + 1</td>
+<td>Θ(n)</td>
+<td>Visiting a balanced tree</td>
+</tr>
+<tr>
+<td>T(n-1) + n</td>
+<td>Θ(n²)</td>
+<td>Quick sort, worst case</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you forget the theorem, draw the recursion tree. Merge sort has log n levels, each costing n.</p>
+<h2 id="greedy-or-dynamic-programming">Greedy or dynamic programming</h2>
+<p>A greedy algorithm takes the best immediate choice and never reconsiders. It is correct only for certain problems.</p>
+<p><strong>Worked example.</strong> Coins of 1, 3 and 4; make 6. Greedy takes 4, then 1, then 1: three coins. The best is 3 + 3: two coins. Greedy fails here. Dynamic programming succeeds because it computes the best answer for each amount from 0 to 6 and reuses those results.</p>
+<p>Dynamic programming needs two properties: <strong>overlapping subproblems</strong> and <strong>optimal substructure</strong>. Naive recursive Fibonacci recomputes the same values and takes exponential time. Storing each value once makes the number of steps grow linearly with n.</p>
+<h3 id="a-small-knapsack">A small knapsack</h3>
+<p>Capacity 5; items (weight, value): (2, 3), (3, 4), (4, 5), (5, 6). The best choice is the first two: weight 5, value 7. Taking the single most valuable item gives only 6.</p>
+<h2 id="graph-algorithms">Graph algorithms</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Algorithm</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortest path, equal weights</td>
+<td>Breadth-first search</td>
+<td></td>
+</tr>
+<tr>
+<td>Shortest path, non-negative weights</td>
+<td>Dijkstra</td>
+<td>No negative edges</td>
+</tr>
+<tr>
+<td>Shortest path with negative edges</td>
+<td>Bellman-Ford</td>
+<td>Also detects negative cycles</td>
+</tr>
+<tr>
+<td>All pairs</td>
+<td>Floyd-Warshall</td>
+<td>O(V³)</td>
+</tr>
+<tr>
+<td>Minimum spanning tree</td>
+<td>Prim or Kruskal</td>
+<td>Undirected, connected</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked example (Kruskal).</strong> Edges: AB 1, BC 2, AC 3, CD 4, BD 5. Take AB and BC. Skip AC, which would form a cycle. Take CD. Four vertices need three edges, so stop. The total is 7.</p>
+<p>A minimum spanning tree gives the cheapest way to connect <em>everything</em>. It does not give the shortest path between two particular points, and questions often test this difference.</p>
+<h2 id="sorting-choices">Sorting choices</h2>
+<ul>
+<li><strong>Merge sort:</strong> always Θ(n log n), stable, needs extra memory.</li>
+<li><strong>Quick sort:</strong> fast on average, Θ(n²) with bad pivots, usually sorts in place.</li>
+<li><strong>Heap sort:</strong> Θ(n log n) worst case, in place, not stable.</li>
+<li><strong>Insertion sort:</strong> close to linear on nearly sorted data, and good for small arrays.</li>
+</ul>
+<p>If a list is already sorted apart from two late entries, insertion sort is the sensible answer, even though its worst case is Θ(n²).</p>
+<h2 id="string-matching">String matching</h2>
+<p>The simple method may re-check up to m characters at each of n positions, so its worst case is O(nm). Knuth-Morris-Pratt uses information about the pattern to avoid moving backwards in the text, giving O(n + m).</p>
+<h2 id="complexity-classes">Complexity classes</h2>
+<p><strong>P</strong> contains decision problems solvable in polynomial time. <strong>NP</strong> contains those whose proposed answers can be <em>checked</em> in polynomial time. NP does not mean "non-polynomial". NP-complete problems are the hardest in NP: a polynomial algorithm for one would give one for all. At work, recognising such a problem tells you to look for an approximation, a heuristic or a small enough input, not a perfect fast algorithm.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Treating every nested loop as n², without checking how the inner variable changes.</li>
+<li>Using Dijkstra when an edge is negative.</li>
+<li>Trusting a greedy method without testing a small counterexample.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Take ten old lab programs and write the growth rate beside each loop. Then solve one dynamic programming table by hand each day for a week: coins, knapsack, longest common subsequence. Seeing the table fill is what makes the method clear.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=algo">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>What is the worst-case time complexity of Quick Sort?</p><ol><li>O(n)</li><li>O(log n)</li><li>O(n log n)</li><li>O(n²)</li></ol><details><summary>Show answer</summary><p><b>D. O(n²)</b></p><p>With consistently bad pivots (for example, an already sorted array and first-element pivot), Quick Sort degrades to O(n²).</p></details></div><div class="qa"><p class="lv">2 · Apply</p><p>Which algorithm finds shortest paths from one source in a graph with non-negative edge weights?</p><ol><li>Dijkstra's</li><li>Prim's</li><li>Depth-first search</li><li>Kruskal's</li></ol><details><summary>Show answer</summary><p><b>A. Dijkstra's</b></p><p>Dijkstra's algorithm handles single-source shortest paths when no edge weight is negative. Prim's and Kruskal's build spanning trees.</p></details></div><div class="qa"><p class="lv">3 · Analyze</p><p>What is the time complexity of this code?</p><pre><code>for i in range(n):
+    j = 1
+    while j &lt; n:
+        j *= 2</code></pre><ol><li>O(log n)</li><li>O(n)</li><li>O(n²)</li><li>O(n log n)</li></ol><details><summary>Show answer</summary><p><b>D. O(n log n)</b></p><p>The inner loop doubles j, so it runs about log n times. It runs once per outer iteration: n × log n.</p></details></div><div class="qa"><p class="lv">4 · Apply</p><p>What is the solution of T(n) = 2T(n/2) + n?</p><ol><li>Θ(log n)</li><li>Θ(n log n)</li><li>Θ(n)</li><li>Θ(n²)</li></ol><details><summary>Show answer</summary><p><b>B. Θ(n log n)</b></p><p>There are about log n levels of recursion and each costs n. Merge sort follows this recurrence.</p></details></div><div class="qa"><p class="lv">5 · Apply</p><p>What is the solution of T(n) = T(n/2) + 1?</p><ol><li>Θ(n log n)</li><li>Θ(n)</li><li>Θ(log n)</li><li>Θ(1)</li></ol><details><summary>Show answer</summary><p><b>C. Θ(log n)</b></p><p>The problem halves with constant work each time, as in binary search.</p></details></div><div class="qa"><p class="lv">6 · Analyze</p><p>How many times does <code>work()</code> run when n = 10?</p><pre><code>for i in range(n):
+    for j in range(i):
+        work()</code></pre><ol><li>90</li><li>45</li><li>55</li><li>100</li></ol><details><summary>Show answer</summary><p><b>B. 45</b></p><p>The inner loop runs 0 + 1 + … + 9 = 45 times, which is n(n − 1)/2.</p></details></div><div class="qa"><p class="lv">7 · Analyze</p><p>Coins of 1, 3 and 4 are available and the amount is 6. How do the greedy method (largest coin first) and the best solution compare?</p><ol><li>Greedy 4 coins, best 3 coins</li><li>Greedy 3 coins, best 2 coins</li><li>Greedy 2 coins, best 2 coins</li><li>Greedy 3 coins, best 3 coins</li></ol><details><summary>Show answer</summary><p><b>B. Greedy 3 coins, best 2 coins</b></p><p>Greedy takes 4 + 1 + 1. The best is 3 + 3. Dynamic programming finds it.</p></details></div><div class="qa"><p class="lv">8 · Apply</p><p>What is the total weight of the minimum spanning tree for edges AB 1, BC 2, AC 3, CD 4, BD 5?</p><ol><li>15</li><li>6</li><li>7</li><li>10</li></ol><details><summary>Show answer</summary><p><b>C. 7</b></p><p>Take AB (1) and BC (2). Skip AC, which forms a cycle. Take CD (4). The total is 7.</p></details></div><div class="qa"><p class="lv">9 · Understand</p><p>What does it mean for a decision problem to be in NP?</p><ol><li>It has no known algorithm at all</li><li>It cannot be solved in polynomial time</li><li>A proposed yes-answer can be checked in polynomial time</li><li>It needs a non-deterministic computer to be checked</li></ol><details><summary>Show answer</summary><p><b>C. A proposed yes-answer can be checked in polynomial time</b></p><p>NP is about efficient checking of a certificate. Every problem in P is also in NP.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>What is the length of the longest common subsequence of AGCAT and GAC?</p><ol><li>3</li><li>1</li><li>4</li><li>2</li></ol><details><summary>Show answer</summary><p><b>D. 2</b></p><p>GA, GC and AC are common subsequences of length 2. GAC itself is not a subsequence of AGCAT, because no C follows the second A.</p></details></div><div class="qa"><p class="lv">11 · Apply</p><p>A knapsack holds weight 5. Items (weight, value) are (2, 3), (3, 4), (4, 5) and (5, 6), each used at most once. What is the best total value?</p><ol><li>9</li><li>8</li><li>7</li><li>6</li></ol><details><summary>Show answer</summary><p><b>C. 7</b></p><p>Items 1 and 2 weigh exactly 5 and are worth 7. The single item of weight 5 is worth only 6.</p></details></div><div class="qa"><p class="lv">12 · Evaluate</p><p>A delivery network has some negative edge weights (rebates) but no negative cycles. Which algorithm should find the cheapest routes from one depot?</p><ol><li>Dijkstra</li><li>Prim</li><li>Bellman-Ford</li><li>Breadth-first search</li></ol><details><summary>Show answer</summary><p><b>C. Bellman-Ford</b></p><p>Dijkstra assumes non-negative weights. Bellman-Ford handles negative edges and also reports negative cycles.</p></details></div><div class="qa"><p class="lv">13 · Evaluate</p><p>A list of 5,000 records is already sorted except for two new entries at the end. Which sorting method is a sensible choice?</p><ol><li>Selection sort</li><li>Quick sort with the first element as pivot</li><li>Insertion sort</li><li>Bubble sort that always makes every pass</li></ol><details><summary>Show answer</summary><p><b>C. Insertion sort</b></p><p>Insertion sort is close to linear on nearly sorted data. Quick sort with a first-element pivot does badly on this input.</p></details></div><div class="qa"><p class="lv">14 · Analyze</p><p>Why does storing earlier results turn naive recursive Fibonacci from exponential to a linear number of steps?</p><ol><li>The computer runs calls in parallel</li><li>The numbers become smaller</li><li>Each subproblem is solved only once</li><li>The recursion becomes a loop automatically</li></ol><details><summary>Show answer</summary><p><b>C. Each subproblem is solved only once</b></p><p>The naive version solves the same subproblems again and again. With a table, there are only n distinct ones.</p></details></div><div class="qa"><p class="lv">15 · Apply</p><p>A Θ(n²) program takes 2 seconds for 10,000 records. About how long will it take for 40,000?</p><ol><li>64 seconds</li><li>32 seconds</li><li>16 seconds</li><li>8 seconds</li></ol><details><summary>Show answer</summary><p><b>B. 32 seconds</b></p><p>The input is 4 times larger, so the time grows about 16 times: 2 × 16 = 32 seconds.</p></details></div><div class="qa"><p class="lv">16 · Understand</p><p>What advantage does Knuth-Morris-Pratt have over simple string matching?</p><ol><li>It finds approximate matches</li><li>It never moves backwards in the text, giving O(n + m)</li><li>It needs no preparation of the pattern</li><li>It works only on sorted text</li></ol><details><summary>Show answer</summary><p><b>B. It never moves backwards in the text, giving O(n + m)</b></p><p>KMP preprocesses the pattern, so characters of the text are not examined again after a mismatch. The simple method can take O(nm).</p></details></div><div class="pager"><a href="operating-systems.html">← Operating Systems</a><a href="../mock.html">Take a mock test →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#counting-loops">Counting loops</a><a href="#using-growth-to-predict-time">Using growth to predict time</a><a href="#recurrences">Recurrences</a><a href="#greedy-or-dynamic-programming">Greedy or dynamic programming</a><a href="#graph-algorithms">Graph algorithms</a><a href="#sorting-choices">Sorting choices</a><a href="#string-matching">String matching</a><a href="#complexity-classes">Complexity classes</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>

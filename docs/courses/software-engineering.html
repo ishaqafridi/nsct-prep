@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software Engineering | NSCT Prep Pakistan</title>
+<meta name="description" content="NSCT 2027 Software Engineering guide: process models, requirements, critical path, testing and design, with 16 practice questions.">
+<link rel="canonical" href="https://ishaqafridi.github.io/nsct-prep/courses/software-engineering.html">
+<meta property="og:title" content="Software Engineering | NSCT Prep Pakistan">
+<meta property="og:description" content="NSCT 2027 Software Engineering guide: process models, requirements, critical path, testing and design, with 16 practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaqafridi.github.io/nsct-prep/courses/software-engineering.html">
+<meta name="google-adsense-account" content="ca-pub-2388677801940905">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ishaqafridi.github.io/nsct-prep/"}, {"@type": "ListItem", "position": 2, "name": "Courses", "item": "https://ishaqafridi.github.io/nsct-prep/syllabus.html"}, {"@type": "ListItem", "position": 3, "name": "Software Engineering", "item": "https://ishaqafridi.github.io/nsct-prep/courses/software-engineering.html"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2388677801940905"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="var(--jade)"/><path d="M8 20V10l7 10V10M19 20l3-10" stroke="var(--jade-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NSCT Prep</a><nav class="nav" aria-label="Main"><a href="../nsct-2027.html">2027 format</a><a href="../syllabus.html" aria-current="page">Courses</a><a href="../prompt-writing.html">Part B</a><a href="../practice.html">Practice</a><a href="../mock.html">Mock test</a><a href="../study-plan.html">Study plan</a><a href="../results-2026.html">2026 results</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../syllabus.html">Courses</a> / Software Engineering</nav>
+<div class="page-head"><span class="eyebrow">Section I, course 8 of 10 · Updated 28 December 2026</span><h1>Software Engineering</h1></div><div class="doc"><article class="prose"><p>Software Engineering is mostly judgement, with a little arithmetic. Questions describe a project and ask which process, test, diagram or decision fits. Read the scenario for its <strong>constraint</strong>: unclear requirements, strict regulation, a deadline, or a defect that keeps coming back. The constraint usually decides the answer.</p>
+<h2 id="choosing-a-process-model">Choosing a process model</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Reasonable choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements stable and fully known, formal approval needed</td>
+<td>Waterfall or V-model</td>
+<td>Each stage can be reviewed and signed off</td>
+</tr>
+<tr>
+<td>Requirements unclear, users available</td>
+<td>Agile, such as Scrum</td>
+<td>Early feedback corrects mistakes cheaply</td>
+</tr>
+<tr>
+<td>High technical risk</td>
+<td>Spiral</td>
+<td>Each cycle begins with risk analysis</td>
+</tr>
+<tr>
+<td>Steady flow of small support tasks</td>
+<td>Kanban</td>
+<td>Limits work in progress, no fixed sprint</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Agile means no documentation" and "waterfall is always outdated" are both distractors.</p>
+<h2 id="requirements">Requirements</h2>
+<p>A functional requirement says <strong>what</strong> the system does: "a student can download a fee voucher". A non-functional requirement says <strong>how well</strong>: "the voucher appears within 3 seconds for 95% of requests". A good requirement can be tested. "The system shall be user-friendly" cannot, until you attach a measure such as "a new user completes admission in under 10 minutes".</p>
+<h2 id="planning-arithmetic">Planning arithmetic</h2>
+<p><strong>Velocity.</strong> 240 story points remain and the team completes 30 per two-week sprint. That is 240 ÷ 30 = 8 sprints, or 16 weeks.</p>
+<p><strong>Critical path.</strong> Task A takes 3 days. B (5 days) and C (2 days) both need A. D (4 days) needs B and C.</p>
+<ul>
+<li>Path A-B-D: 3 + 5 + 4 = 12 days</li>
+<li>Path A-C-D: 3 + 2 + 4 = 9 days</li>
+</ul>
+<p>The project takes 12 days, the <em>longest</em> path. C has 3 days of slack. Adding people to C would not finish the project any sooner.</p>
+<p><strong>Risk exposure</strong> = probability × impact. A 30% chance of losing Rs 500,000 has an exposure of Rs 150,000, which outranks a 60% chance of losing Rs 100,000 (Rs 60,000). The most likely risk is not always the most serious.</p>
+<h2 id="testing">Testing</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Does this function work alone?</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Do these modules work together?</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Does the whole product meet its specification?</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Does the customer agree it solves the problem?</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Did today's change break something that used to work?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boundary values.</strong> For a field that accepts 18 to 60, test 17, 18, 60 and 61. Off-by-one errors hide at the edges.</p>
+<p><strong>Coverage.</strong> Consider:</p>
+<pre><code class="language-java">if (isMember &amp;&amp; total &gt; 1000) applyDiscount();
+if (hasVoucher) applyVoucher();
+</code></pre>
+<p>Two tests can cover every branch: one in which both conditions are true and one in which both are false. Covering every <em>path</em> needs four tests, because the two decisions are independent. Full coverage still does not prove the code correct. It shows that lines were executed, not that the results were checked.</p>
+<h2 id="design-quality">Design quality</h2>
+<p>Aim for <strong>low coupling</strong> and <strong>high cohesion</strong>. A quick test is to ask how many files must change when one rule changes. If a new tax rate means editing six classes, the rule is scattered.</p>
+<p>Know a few patterns by the problem they solve:</p>
+<ul>
+<li><strong>Observer:</strong> many parts must react when one thing changes.</li>
+<li><strong>Strategy:</strong> an algorithm must be swappable at run time.</li>
+<li><strong>Factory:</strong> the caller should not know which concrete class is created.</li>
+<li><strong>Adapter:</strong> an existing class has the wrong interface.</li>
+<li><strong>Singleton:</strong> exactly one instance is needed. It is easy to overuse, and it makes testing harder.</li>
+</ul>
+<h2 id="uml-in-one-line-each">UML in one line each</h2>
+<p>Use-case diagrams show who uses the system and for what. Class diagrams show structure. Sequence diagrams show messages in time order. Activity diagrams show workflow. State diagrams show the life of one object, such as an order moving from placed to paid to shipped.</p>
+<h2 id="version-control-and-change">Version control and change</h2>
+<p>Work on a branch, open a review, let automated tests run, then merge. If a fix in one place breaks another, the lasting remedy is an automated regression suite that runs on every change, not a promise to be more careful. Configuration management also covers knowing exactly which version is running in production.</p>
+<h2 id="mistakes-that-cost-marks">Mistakes that cost marks</h2>
+<ul>
+<li>Confusing <strong>verification</strong> (did we build it right?) with <strong>validation</strong> (did we build the right thing?).</li>
+<li>Adding the durations of parallel tasks together.</li>
+<li>Believing that adding people to a late project always speeds it up. New members need time from the existing ones.</li>
+</ul>
+<h2 id="how-to-revise-it">How to revise it</h2>
+<p>Use your own final year project as the case study. Write five requirements, two of them non-functional with numbers. Draw one sequence diagram, find the critical path of the remaining work, and list three risks with their exposure. You will revise the course and improve the project together.</p><h2 id="practice-questions">Practice questions</h2><p>Decide on an answer before you open it. You can also <a href="../practice.html?course=se">practise these interactively</a>, with the options shuffled and your accuracy saved.</p><div class="qa"><p class="lv">1 · Understand</p><p>Which process model completes phases strictly one after another?</p><ol><li>Spiral</li><li>Agile</li><li>Waterfall</li><li>Incremental</li></ol><details><summary>Show answer</summary><p><b>C. Waterfall</b></p><p>Waterfall moves through requirements, design, implementation, testing and maintenance in sequence.</p></details></div><div class="qa"><p class="lv">2 · Understand</p><p>In Scrum, what is the fixed-length iteration called?</p><ol><li>Backlog</li><li>Milestone</li><li>Sprint</li><li>Epic</li></ol><details><summary>Show answer</summary><p><b>C. Sprint</b></p><p>A sprint is a time-box, usually 1 to 4 weeks, that produces a potentially shippable increment.</p></details></div><div class="qa"><p class="lv">3 · Apply</p><p>Testing a single function in isolation from the rest of the system is called:</p><ol><li>Integration testing</li><li>System testing</li><li>Unit testing</li><li>Acceptance testing</li></ol><details><summary>Show answer</summary><p><b>C. Unit testing</b></p><p>Unit tests check the smallest testable pieces, often with dependencies mocked.</p></details></div><div class="qa"><p class="lv">4 · Understand</p><p>"The system must respond to a search within 2 seconds." What kind of requirement is this?</p><ol><li>Functional</li><li>User story</li><li>Non-functional</li><li>Domain</li></ol><details><summary>Show answer</summary><p><b>C. Non-functional</b></p><p>It describes a quality (performance), not a behaviour. That makes it non-functional.</p></details></div><div class="qa"><p class="lv">5 · Apply</p><p>An input accepts ages 18 to 60. A tester tries 17, 18, 60 and 61. Which technique is this?</p><ol><li>Equivalence partitioning</li><li>Statement coverage</li><li>Boundary value analysis</li><li>Regression testing</li></ol><details><summary>Show answer</summary><p><b>C. Boundary value analysis</b></p><p>Boundary value analysis tests values at and just outside the edges of valid ranges.</p></details></div><div class="qa"><p class="lv">6 · Analyze</p><p>A function has three independent if-statements and no loops. What is its cyclomatic complexity?</p><ol><li>3</li><li>8</li><li>4</li><li>6</li></ol><details><summary>Show answer</summary><p><b>C. 4</b></p><p>Cyclomatic complexity = number of decision points + 1 = 3 + 1 = 4.</p></details></div><div class="qa"><p class="lv">7 · Understand</p><p>Which UML diagram shows the order of messages exchanged between objects over time?</p><ol><li>Class diagram</li><li>Sequence diagram</li><li>Deployment diagram</li><li>Use-case diagram</li></ol><details><summary>Show answer</summary><p><b>B. Sequence diagram</b></p><p>Sequence diagrams lay out lifelines vertically and messages in time order.</p></details></div><div class="qa"><p class="lv">8 · Apply</p><p>Which Git command creates a new branch called feature and switches to it?</p><ol><li>git branch feature --go</li><li>git checkout -b feature</li><li>git merge feature</li><li>git commit -b feature</li></ol><details><summary>Show answer</summary><p><b>B. git checkout -b feature</b></p><p><code>git checkout -b feature</code> (or <code>git switch -c feature</code>) creates the branch and checks it out.</p></details></div><div class="qa"><p class="lv">9 · Analyze</p><p>Which combination indicates a well-designed module?</p><ol><li>Low coupling, low cohesion</li><li>High coupling, high cohesion</li><li>Low coupling, high cohesion</li><li>High coupling, low cohesion</li></ol><details><summary>Show answer</summary><p><b>C. Low coupling, high cohesion</b></p><p>Low coupling limits ripple effects between modules. High cohesion keeps each module focused on one job.</p></details></div><div class="qa"><p class="lv">10 · Apply</p><p>Which design pattern ensures a class has only one instance with a global access point?</p><ol><li>Singleton</li><li>Factory</li><li>Adapter</li><li>Observer</li></ol><details><summary>Show answer</summary><p><b>A. Singleton</b></p><p>Singleton restricts instantiation to one object and exposes it through a static accessor.</p></details></div><div class="qa"><p class="lv">11 · Analyze</p><p>Fixing the fee module broke the admission module for the third time this year. Which practice best addresses the pattern?</p><ol><li>Write a longer user manual</li><li>Release less often</li><li>Ask developers to be more careful</li><li>Run an automated regression suite on every change</li></ol><details><summary>Show answer</summary><p><b>D. Run an automated regression suite on every change</b></p><p>Automated regression tests catch side effects before release. The other options do not detect them.</p></details></div><div class="qa"><p class="lv">12 · Apply</p><p>A team has 240 story points left and completes about 30 per two-week sprint. About how long will the work take?</p><ol><li>12 weeks</li><li>16 weeks</li><li>8 weeks</li><li>30 weeks</li></ol><details><summary>Show answer</summary><p><b>B. 16 weeks</b></p><p>240 ÷ 30 = 8 sprints. At two weeks each, that is 16 weeks.</p></details></div><div class="qa"><p class="lv">13 · Apply</p><p>Task A takes 3 days. B (5 days) and C (2 days) both follow A. D (4 days) needs B and C. What is the shortest project duration?</p><ol><li>12 days</li><li>10 days</li><li>9 days</li><li>14 days</li></ol><details><summary>Show answer</summary><p><b>A. 12 days</b></p><p>The critical path is A, B, D: 3 + 5 + 4 = 12. C runs in parallel with B.</p></details></div><div class="qa"><p class="lv">14 · Evaluate</p><p>A district office is unsure what it needs from a new complaints system, but its staff are available every week. Which approach fits best?</p><ol><li>Build in short iterations and review each with the staff</li><li>Buy servers first, then decide</li><li>Fix all requirements now, deliver in one year</li><li>Write the full test plan before talking to users</li></ol><details><summary>Show answer</summary><p><b>A. Build in short iterations and review each with the staff</b></p><p>Unclear requirements and available users favour short iterations with regular feedback.</p></details></div><div class="qa"><p class="lv">15 · Analyze</p><p>What is the smallest number of tests that covers every branch of this code?</p><pre><code>if (isMember &amp;&amp; total &gt; 1000) applyDiscount();
+if (hasVoucher) applyVoucher();</code></pre><ol><li>1</li><li>3</li><li>4</li><li>2</li></ol><details><summary>Show answer</summary><p><b>D. 2</b></p><p>One test makes both conditions true, another makes both false. Covering all paths would need four.</p></details></div><div class="qa"><p class="lv">16 · Evaluate</p><p>Which risk deserves attention first, judged by exposure (probability × loss)?</p><ol><li>60% chance of losing Rs 100,000</li><li>30% chance of losing Rs 500,000</li><li>5% chance of losing Rs 2,000,000</li><li>10% chance of losing Rs 900,000</li></ol><details><summary>Show answer</summary><p><b>B. 30% chance of losing Rs 500,000</b></p><p>The exposures are Rs 150,000, 60,000, 100,000 and 90,000. The 30% risk has the largest.</p></details></div><div class="pager"><a href="computer-networks.html">← Computer Networks</a><a href="operating-systems.html">Operating Systems →</a></div></article><aside class="toc" aria-label="On this page"><b>On this page</b><a href="#choosing-a-process-model">Choosing a process model</a><a href="#requirements">Requirements</a><a href="#planning-arithmetic">Planning arithmetic</a><a href="#testing">Testing</a><a href="#design-quality">Design quality</a><a href="#uml-in-one-line-each">UML in one line each</a><a href="#version-control-and-change">Version control and change</a><a href="#mistakes-that-cost-marks">Mistakes that cost marks</a><a href="#how-to-revise-it">How to revise it</a><a href="#practice-questions">Practice questions</a></aside></div>
+</div></main>
+<footer><div class="wrap"><nav class="links" aria-label="Footer"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../faq.html">FAQ</a><a href="../progress.html">My progress</a><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="https://www.hec.gov.pk/english/HECAnnouncements/Pages/NSCT-2027.aspx" rel="noopener">Official HEC NSCT page</a></nav>
+<p>NSCT Prep Pakistan is an independent study aid and is not affiliated with the Higher Education Commission. Practice questions are original and are not real exam questions.</p></div></footer>
+
+</body>
+</html>
