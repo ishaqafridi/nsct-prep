@@ -22,5 +22,5 @@ Change `UPDATED` in `build.py` when the content is revised.
 
 ## Hosting
 
-GitHub Pages serves `main` / `docs`. For any other host, build with that host's `--base` address and
+GitHub Pages serves `main` / `docs`. Railway reads `Staticfile`, which points it to `docs`. For any other host, build with that host's `--base` address and
 upload the contents of `docs/` to the web root. `ads.txt` only works from the root of a domain.
